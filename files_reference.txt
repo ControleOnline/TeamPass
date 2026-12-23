@@ -555,7 +555,7 @@ app/sources/payment_cards.queries.php 5c05c5818ad12c3efa1a08f743215d28
 app/sources/payment_cards_logic.php 995add9f5fea3c04897067bee0428c8a
 app/sources/phpseclibv3_migration.queries.php 93cf48c7bada23608a04454c7560928d
 app/sources/private_key_backup_logic.php b983a0d70e1fa8da6b126e19d1ac1afa
-app/sources/process_spawn.functions.php 3731c0689e2a430cd14272587b593718
+app/sources/process_spawn.functions.php 209ed75ad634d1653b77bad52ca6aaad
 app/sources/recovery.functions.php 8cebcbb444d5f6590daf1032abea1a37
 app/sources/recovery_environment.php 43abf483b17dd7585734a490deaa8fc0
 app/sources/recovery_finalization.php 1b2ae4009dae85b256c22ade81271e89

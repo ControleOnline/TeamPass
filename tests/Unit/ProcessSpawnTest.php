@@ -70,22 +70,16 @@ class ProcessSpawnTest extends TestCase
 
     public function testDueScriptsFollowTheJobsSchedule(): void
     {
-        $job = static fn (bool $due): object => new class ($due) {
-            public function __construct(private bool $due)
-            {
-            }
-            public function isDue(DateTime $date): bool
-            {
-                return $this->due;
-            }
-        };
+        $job = static fn (string $cron): \GO\Job => (new \GO\Job('true'))->at($cron);
         $entries = [
-            ['job' => $job(true), 'script' => '/s/a.php'],
-            ['job' => $job(false), 'script' => '/s/b.php'],
-            ['job' => $job(true), 'script' => '/s/c.php'],
-            ['job' => $job(true), 'script' => '/s/a.php'],
+            ['job' => $job('* * * * *'), 'script' => '/s/a.php'],
+            ['job' => $job('0 3 * * *'), 'script' => '/s/b.php'],
+            ['job' => $job('*/5 * * * *'), 'script' => '/s/c.php'],
+            ['job' => $job('* * * * *'), 'script' => '/s/a.php'],
         ];
-        self::assertSame(['/s/a.php', '/s/c.php'], tpSchedulerDueScripts($entries, new DateTime()));
+        $noon = new DateTime('2026-06-15 12:00:00');
+        self::assertSame(['/s/a.php', '/s/c.php'], tpSchedulerDueScripts($entries, $noon));
+        self::assertSame(['/s/a.php', '/s/b.php', '/s/c.php'], tpSchedulerDueScripts($entries, new DateTime('2026-06-15 03:00:00')));
     }
 
     public function testScriptsRunInOrderEachBehindItsLock(): void

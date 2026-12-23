@@ -102,7 +102,7 @@ function tpSchedulerLockName(string $script): string
 /**
  * Pick the scripts whose job is due now, in their queue order.
  *
- * @param array<int,array{job: object, script: string}> $entries Jobs exposing isDue(DateTime).
+ * @param array<int,array{job: \GO\Job, script: string}> $entries Scheduler jobs and their script.
  * @return array<int,string>
  */
 function tpSchedulerDueScripts(array $entries, DateTime $now): array
