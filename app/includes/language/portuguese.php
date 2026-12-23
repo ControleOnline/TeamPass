@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Adicionar nova tarefa',
     'tasks_cron_not_running' => 'Tarefa Cron não está configurada. Por favor edite crontab com o seu utilizador do servidor (normalmente www-data) com o comando <code>crontab -u www-data -e</code>.<br>Ou pressione o botão para tentar a sua criação automaticamente.',
     'tasks_cron_running' => 'Tarefa Cron está corretamente configurada',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Versão atual carregada',
     'generate_new_keys' => 'Gerar novas chaves',
     'generate_new_keys_info' => 'Ao continuar, irá gerar novas chaves de encriptação para todos os objetos a que tem acesso. Isto só deve ser feito se não tiver nenhuma palavra-passe mostrada.',

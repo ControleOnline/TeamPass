@@ -34,7 +34,9 @@ use TeampassClasses\ConfigManager\ConfigManager;
 // CLI-only entry point: cron invokes this file directly (see docs/manage/tasks.md).
 // Served over HTTP it would let an unauthenticated request dispatch the privileged
 // background jobs, so refuse anything that is not a command-line invocation.
-if (PHP_SAPI !== 'cli') {
+// The token-protected HTTP trigger (public/cron.php) defines TP_SCHEDULER_HTTP_AUTHORIZED
+// after checking the token.
+if (PHP_SAPI !== 'cli' && defined('TP_SCHEDULER_HTTP_AUTHORIZED') === false) {
     http_response_code(404);
     exit;
 }
@@ -51,6 +53,7 @@ require_once __DIR__.'/../config/settings.php';
 // Load library
 require_once __DIR__.'/../vendor/autoload.php';
 require_once __DIR__.'/main.functions.php';
+require_once __DIR__.'/process_spawn.functions.php';
 
 // Create a new scheduler
 $scheduler = new Scheduler();
@@ -68,6 +71,19 @@ DB::query(
     'admin',
     'last_cron_exec',
     time(),
+    time()
+);
+
+// Without exec/proc_open (shared hosting), jobs run inside this process.
+$tpTasksMode = tpBackgroundTasksMode();
+DB::query(
+    'INSERT INTO %l (type, intitule, valeur, updated_at)
+     VALUES (%s, %s, %s, %i)
+     ON DUPLICATE KEY UPDATE valeur = VALUES(valeur), updated_at = VALUES(updated_at)',
+    prefixTable('misc'),
+    'admin',
+    'background_tasks_mode',
+    $tpTasksMode,
     time()
 );
 
@@ -107,7 +123,14 @@ $maintenanceTasks = [
 // shell line ("> /dev/null 2>&1 &") that cmd.exe cannot run, and each console
 // process they start opens a visible window: start the script through
 // tpSpawnDetachedPhpScript() instead, which launches it without a window.
-$queueScript = static function (string $script) use ($scheduler): \GO\Job {
+$tpQueuedScripts = [];
+$queueScript = static function (string $script) use ($scheduler, $tpTasksMode, &$tpQueuedScripts): \GO\Job {
+    if ($tpTasksMode === TP_TASKS_MODE_INLINE) {
+        // Only used for its schedule: the job is never run by the library (that needs exec).
+        $job = $scheduler->php($script);
+        $tpQueuedScripts[] = ['job' => $job, 'script' => $script];
+        return $job;
+    }
     if (PHP_OS_FAMILY === 'Windows') {
         return $scheduler->call(
             static function () use ($script): void {
@@ -142,4 +165,14 @@ foreach ($maintenanceTasks as $taskName => $taskConfig) {
 }
 
 // Exécuter le scheduler
-$scheduler->run();
+if ($tpTasksMode === TP_TASKS_MODE_INLINE) {
+    // One job at a time, each behind a database lock; what does not start within
+    // the budget waits for the next tick.
+    $tpInlineBudget = max(30, min(3600, (int) ($SETTINGS['task_maximum_run_time'] ?? 600)));
+    tpRunScriptsInline(
+        tpSchedulerDueScripts($tpQueuedScripts, new DateTime()),
+        time() + $tpInlineBudget
+    );
+} else {
+    $scheduler->run();
+}

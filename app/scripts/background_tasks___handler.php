@@ -38,6 +38,7 @@ require_once __DIR__ . '/../sources/secure_send_email.php';
 require_once __DIR__ . '/../sources/import_staging_logic.php';
 require_once __DIR__ . '/taskLogger.php';
 require_once __DIR__ . '/backgroundTaskLock.php';
+require_once __DIR__ . '/../sources/process_spawn.functions.php';
 
 class BackgroundTasksHandler {
     /**
@@ -56,6 +57,9 @@ class BackgroundTasksHandler {
     /** @var array<int, array{process: Process, task: array<string, mixed>, resourceKey: ?string}> Running process pool */
     private array $pool = [];
     private string $triggerFile;
+    /** Hosts without exec/proc_open: tasks run one at a time inside this process. */
+    private bool $inline = false;
+    private int $inlineTasksRun = 0;
 
     public function __construct(array $settings) {
         $this->settings = $settings;
@@ -81,6 +85,7 @@ class BackgroundTasksHandler {
         }
 
         $this->maxTimeBeforeRemoval = $historyDelay > 0 ? $historyDelay : (15 * 86400);
+        $this->inline = tpBackgroundTasksMode() === TP_TASKS_MODE_INLINE;
 
         // Initialize trigger file path (default: storage/logs/ in the new structure)
         $this->triggerFile = defined('TASKS_TRIGGER_FILE') && TASKS_TRIGGER_FILE !== ''
@@ -1241,6 +1246,8 @@ class BackgroundTasksHandler {
 
         foreach ($candidates as $task) {
             if ($availableSlots <= 0) break;
+            // Inline mode: at most one batch of tasks per run, the rest waits for the next tick.
+            if ($this->inline && $this->inlineTasksRun >= $this->batchSize) break;
 
             $isExclusive = $this->isExclusiveTask($task['process_type']);
             $resourceKey = $this->getResourceKey($task);
@@ -1265,6 +1272,13 @@ class BackgroundTasksHandler {
                 'INFO'
             );
 
+            if ($this->inline) {
+                $this->runTaskInline($task);
+                $availableSlots--;
+                if ($isExclusive) break;
+                continue;
+            }
+
             $process = $this->launchTask($task);
             if ($process !== null) {
                 $this->pool[intval($task['increment_id'])] = [
@@ -1280,6 +1294,54 @@ class BackgroundTasksHandler {
                 // If we just launched an exclusive task, stop filling
                 if ($isExclusive) break;
             }
+        }
+    }
+
+    /**
+     * Claim a task and run its worker inside this process (hosts without exec/proc_open).
+     *
+     * The worker updates the task row itself; a failure it could not record is recorded here.
+     *
+     * @param array $task Task row from the database.
+     */
+    private function runTaskInline(array $task): void {
+        $taskId = (int) $task['increment_id'];
+        $now = time();
+        if ($task['process_type'] === 'secure_send_email') {
+            if (!secureSendEmailClaimTask($taskId, $now)) {
+                return;
+            }
+        } else {
+            DB::update(
+                prefixTable('background_tasks'),
+                [
+                    'is_in_progress' => 1,
+                    'started_at' => $now,
+                    'updated_at' => $now,
+                    'status' => 'in_progress'
+                ],
+                'increment_id = %i',
+                $taskId
+            );
+        }
+        $this->inlineTasksRun++;
+
+        if (!defined('TP_INLINE_WORKER')) {
+            define('TP_INLINE_WORKER', true);
+        }
+        require_once __DIR__ . '/background_tasks___worker.php';
+
+        @set_time_limit(max(60, $this->maxExecutionTime));
+        $exitCode = tpRunBackgroundTaskWorker($taskId, (string) $task['process_type']);
+        if ($exitCode === 0) {
+            return;
+        }
+        $currentStatus = DB::queryFirstField(
+            'SELECT status FROM ' . prefixTable('background_tasks') . ' WHERE increment_id = %i',
+            $taskId
+        );
+        if ($currentStatus === 'in_progress') {
+            $this->markTaskFailed($taskId, 'Inline worker failed (exit ' . $exitCode . ')');
         }
     }
 

@@ -847,6 +847,8 @@ return array(
     'add_new_job' => '添加新作业',
     'tasks_cron_not_running' => 'Cron 作业未设置。请使用服务器用户（通常为 www-data）通过命令 <code>crontab -u www-data -e</code> 编辑 Crontab。<br>或点击按钮尝试自动创建该任务。',
     'tasks_cron_running' => 'Cron 作业已正确设置',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => '当前版本已加载',
     'generate_new_keys' => '生成新密钥',
     'generate_new_keys_info' => '继续操作将为您有权访问的所有对象生成新的加密密钥。此操作仅在您没有显示任何密码时才应进行。',

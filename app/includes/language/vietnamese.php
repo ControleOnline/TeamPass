@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Thêm công việc mới',
     'tasks_cron_not_running' => 'Cron job chưa được thiết lập. Vui lòng chỉnh sửa crontab với người dùng máy chủ của bạn (thường là www-data) bằng lệnh <code>crontab -u www-data -e</code>.<br>Hoặc nhấn nút để thử tạo tự động.',
     'tasks_cron_running' => 'Cron job được thiết lập chính xác',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Phiên bản hiện tại đã tải',
     'generate_new_keys' => 'Tạo khóa mới',
     'generate_new_keys_info' => 'Bằng cách tiếp tục, bạn sẽ tạo khóa mã hóa mới cho tất cả đối tượng bạn có quyền truy cập. Điều này chỉ nên được thực hiện nếu bạn không có mật khẩu hiển thị.',

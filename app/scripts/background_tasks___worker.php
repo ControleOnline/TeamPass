@@ -31,7 +31,11 @@ declare(strict_types=1);
 use TeampassClasses\ConfigManager\ConfigManager;
 use TeampassClasses\Language\Language;
 require_once __DIR__.'/../sources/main.functions.php';
-if (tpBackupRestoreIsInProgress() || (int) ($SETTINGS['recovery_pending_checks'] ?? 0) === 1) {
+// TP_INLINE_WORKER: loaded by the tasks handler to run tasks in its own process (hosts
+// without exec/proc_open). The handler makes this check itself and must not be stopped here.
+if (defined('TP_INLINE_WORKER') === false
+    && (tpBackupRestoreIsInProgress() || (int) ($SETTINGS['recovery_pending_checks'] ?? 0) === 1)
+) {
     exit(0);
 }
 require_once __DIR__ . '/../sources/backup.functions.php';
@@ -1997,42 +2001,56 @@ class TaskWorker {
     }
 }
 
-// Prepare the environment
-// Get the task ID and process type from command line arguments
-if ($argc < 3) {
-    error_log("Usage: php background_tasks___worker.php <task_id> <process_type>");
-    exit(1);
-}
-$taskId = (int)$argv[1];
-$processType = $argv[2];
+/**
+ * Run one background task in the current process.
+ *
+ * The task payload is read from the database rather than from the command line.
+ * Passing the JSON payload as a shell argument is unreliable: on Windows,
+ * escapeshellarg() replaces every " % and ! with a space, which destroys the JSON
+ * and leaves the worker with an empty argument set. It also hits the ~8191-char
+ * Windows command-line limit and exposes credentials in the process list.
+ *
+ * @param int    $taskId      background_tasks.increment_id
+ * @param string $processType background_tasks.process_type
+ * @return int Exit status: 0 on success, 1 on failure.
+ */
+function tpRunBackgroundTaskWorker(int $taskId, string $processType): int
+{
+    $taskData = [];
+    $rawArguments = DB::queryFirstField(
+        'SELECT arguments FROM ' . prefixTable('background_tasks') . ' WHERE increment_id = %i',
+        $taskId
+    );
+    if (empty($rawArguments) === false) {
+        $taskData = json_decode((string) $rawArguments, true);
+        if (is_array($taskData) === false) {
+            // Do not silently fall back to an empty payload: the task would run with
+            // every argument missing and fail later with a confusing TypeError.
+            error_log("Task {$taskId}: unable to decode arguments (" . json_last_error_msg() . ")");
+            return 1;
+        }
+    }
 
-// Read the task payload from the database rather than from the command line.
-// Passing the JSON payload as a shell argument is unreliable: on Windows,
-// escapeshellarg() replaces every " % and ! with a space, which destroys the JSON
-// and leaves the worker with an empty argument set. It also hits the ~8191-char
-// Windows command-line limit and exposes credentials in the process list.
-$taskData = [];
-$rawArguments = DB::queryFirstField(
-    'SELECT arguments FROM ' . prefixTable('background_tasks') . ' WHERE increment_id = %i',
-    $taskId
-);
-if (empty($rawArguments) === false) {
-    $taskData = json_decode((string) $rawArguments, true);
-    if (is_array($taskData) === false) {
-        // Do not silently fall back to an empty payload: the task would run with
-        // every argument missing and fail later with a confusing TypeError.
-        error_log("Task {$taskId}: unable to decode arguments (" . json_last_error_msg() . ")");
+    $worker = new TaskWorker($taskId, $processType, $taskData);
+    try {
+        $worker->execute();
+    } catch (Throwable $error) {
+        // Class and throw site only: the message may carry task data.
+        error_log('TEAMPASS background task worker failed for task ' . $taskId . ' (' . get_class($error)
+            . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ')');
+        return 1;
+    }
+    return 0;
+}
+
+if (defined('TP_INLINE_WORKER') === false) {
+    // Command line: php background_tasks___worker.php <task_id> <process_type>
+    if ($argc < 3) {
+        error_log("Usage: php background_tasks___worker.php <task_id> <process_type>");
         exit(1);
     }
-}
-
-// Initialize the worker
-$worker = new TaskWorker($taskId, $processType, $taskData);
-try {
-    $worker->execute();
-} catch (Throwable $error) {
-    // Class and throw site only: the message may carry task data.
-    error_log('TEAMPASS background task worker failed for task ' . $taskId . ' (' . get_class($error)
-        . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ')');
-    exit(1);
+    $workerExitCode = tpRunBackgroundTaskWorker((int) $argv[1], (string) $argv[2]);
+    if ($workerExitCode !== 0) {
+        exit($workerExitCode);
+    }
 }

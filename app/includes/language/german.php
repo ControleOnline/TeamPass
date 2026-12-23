@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Neuen Auftrag hinzufügen',
     'tasks_cron_not_running' => 'Cron-Job ist nicht aktiv. Bitte fügen Sie den Befehl <code>crontab -u www-data -e</code> im Crontab des Server-User (normalerweise www-data) hinzu.<br>Oder drücken sie den Button um die Erstellung automatisch zu versuchen.',
     'tasks_cron_running' => 'Zeitgesteuerter Auftrag ist korrekt gesetzt',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Aktuell geladene Version',
     'generate_new_keys' => 'Neue Schlüssel generieren',
     'generate_new_keys_info' => 'Durch Fortfahren werden Sie neue Verschlüsselungsschlüssel für alle Objekte generieren, auf die Sie Zugriff haben. Dies sollte nur durchgeführt werden, wenn Sie keine Passwörter angezeigt bekommen.',

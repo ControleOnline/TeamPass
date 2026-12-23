@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Aggiungi nuovo lavoro',
     'tasks_cron_not_running' => 'Il cron job non è impostato. Modifica crontab con l’utente del tuo server (di solito www-data) con il comando <code>crontab -u www-data -e</code>.<br>Oppure premi il pulsante per provare la sua creazione automatica.',
     'tasks_cron_running' => 'Il cron job è impostato correttamente',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Versione attuale caricata',
     'generate_new_keys' => 'Genera nuove chiavi',
     'generate_new_keys_info' => 'Continuando, genererai nuove chiavi di crittografia per tutti gli oggetti a cui hai accesso. Questo dovrebbe essere fatto solo se non hai password visualizzate.',

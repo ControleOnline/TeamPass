@@ -154,6 +154,26 @@ try {
                                             </div>
         <?php
     }
+
+    // Execution mode recorded by the last scheduler run (hosts without exec/proc_open run inline)
+    $tasksMode = (string) DB::queryFirstField(
+        'SELECT valeur FROM ' . prefixTable('misc') . ' WHERE type = %s AND intitule = %s',
+        'admin',
+        'background_tasks_mode'
+    );
+    if ($tasksMode === 'inline') {
+        ?>
+                                            <div class="alert alert-info mt-2" role="alert">
+                                                <i class="fa-solid fa-microchip mr-2"></i><?php echo $lang->get('tasks_mode_inline'); ?>
+                                            </div>
+        <?php
+    } elseif ($tasksMode === 'processes') {
+        ?>
+                                            <div class="text-muted small mt-1 mb-2">
+                                                <i class="fa-solid fa-microchip mr-2"></i><?php echo $lang->get('tasks_mode_processes'); ?>
+                                            </div>
+        <?php
+    }
 }
 catch (Exception $e) {
     if (defined('LOG_TO_SERVER') && LOG_TO_SERVER === true) {
