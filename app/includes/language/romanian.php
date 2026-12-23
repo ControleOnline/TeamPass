@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Adaugă sarcină nouă',
     'tasks_cron_not_running' => 'Sarcina cron nu este setată. Vă rugăm editați crontab cu utilizatorul serverului (de obicei www-data) cu comanda <code>crontab -u www-data -e</code>.<br>Sau apăsați butonul pentru a încerca crearea automată.',
     'tasks_cron_running' => 'Sarcina cron este setată corect',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Versiunea curentă încărcată',
     'generate_new_keys' => 'Generează chei noi',
     'generate_new_keys_info' => 'Continuând, veți genera chei de criptare noi pentru toate obiectele la care aveți acces. Acest lucru ar trebui făcut doar dacă nu aveți nicio parolă afișată.',

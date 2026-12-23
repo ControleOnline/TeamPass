@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Добавить новое задание',
     'tasks_cron_not_running' => 'Не задано задание cron. Отредактируйте crontab с именем пользователя сервера (обычно www-data) с помощью команды <code>crontab -u www-data -e</code>.<br>Или нажмите кнопку, чтобы попробовать создать его автоматически.',
     'tasks_cron_running' => 'Задание Cron настроено правильно',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Текущая версия',
     'generate_new_keys' => 'Сгенерировать новые ключи',
     'generate_new_keys_info' => 'Продолжая, вы сгенерируете новые ключи шифрования для всех объектов, к которым у Вас есть доступ. Это следует делать только в том случае, если у Вас не отображаются пароли.',

@@ -39,6 +39,7 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use TeampassClasses\Language\Language;
 // Load functions
 require_once 'main.functions.php';
+require_once __DIR__ . '/process_spawn.functions.php';
 // Case permit to check if SESSION is still valid        
 $session = SessionManager::getSession();
 $request = SymfonyRequest::createFromGlobals();
@@ -277,6 +278,26 @@ function loadLastTasksExec_getBadge(string $processLabel): string
  */
 function performTask(string $task, string $phpBinaryPath, string $datetimeFormat): string
 {
+    // Hosts without exec/proc_open: run the maintenance script in this request.
+    $inlineScripts = [
+        'users_personal_folder_task' => 'task_maintenance_users_personal_folder.php',
+        'clean_orphan_objects_task' => 'task_maintenance_clean_orphan_objects.php',
+        'purge_temporary_files_task' => 'task_maintenance_purge_old_files.php',
+        'reload_cache_table_task' => 'task_maintenance_reload_cache_table.php',
+    ];
+    if (isset($inlineScripts[$task]) === true && tpBackgroundTasksMode() === TP_TASKS_MODE_INLINE) {
+        $report = tpRunScriptsInline([__DIR__ . '/../scripts/' . $inlineScripts[$task]], time() + 60);
+        $status = (string) ($report[$inlineScripts[$task]] ?? 'failed');
+        return prepareExchangedData(
+            array(
+                'error' => $status !== 'ran',
+                'output' => $status === 'busy' ? 'This task is already running.' : '',
+                'datetime' => date($datetimeFormat, time()),
+            ),
+            'encode'
+        );
+    }
+
     switch ($task) {
         case 'users_personal_folder_task':
 

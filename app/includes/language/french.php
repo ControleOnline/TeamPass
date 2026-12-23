@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Ajouter un nouveau job',
     'tasks_cron_not_running' => 'Cron job non trouvé. Merci d’éditer le crontab avec l’utilisateur du serveur (typiquement www-data) avec la commande <code>crontab -u www-data -e</code>.<br>Sinon appuyer le bouton ci-dessous.',
     'tasks_cron_running' => 'Cron job trouvé',
+    'tasks_mode_inline' => 'Mode d\'exécution : en ligne. exec() / proc_open() sont désactivées sur ce serveur : le planificateur exécute les tâches une par une dans son propre processus PHP. Planifiez-le avec cron (php app/sources/scheduler.php) ou, si votre hébergeur n\'autorise que des requêtes web, avec public/cron.php (voir la documentation des tâches).',
+    'tasks_mode_processes' => 'Mode d\'exécution : processus séparés.',
     'currently_using_version' => 'Version actuellement chargée',
     'generate_new_keys' => 'Générer de nouvelles clés',
     'generate_new_keys_info' => 'En poursuivant, de nouvelles clés pour les objets vont être générées. Cela devrait être effectué uniquement si les mots de passe ne s’affichent plus.',

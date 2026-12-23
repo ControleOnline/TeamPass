@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Afegiu una nova feina',
     'tasks_cron_not_running' => 'El treball de Cron no està definit. Editeu Crontab amb el vostre usuari del servidor (normalment www-data) amb la comanda <code> crontab-u www-data-e </code>. <br> o premeu el botó per provar la seva creació automàticament.',
     'tasks_cron_running' => 'Cron Job es defineix correctament',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'La versió actual es carrega',
     'generate_new_keys' => 'Generar noves claus',
     'generate_new_keys_info' => 'Continuant, generareu noves claus de xifratge per a tots els objectes als quals tingueu accés. Això només s’ha de fer si no teniu cap contrasenya.',

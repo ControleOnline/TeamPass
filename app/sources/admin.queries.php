@@ -4328,7 +4328,8 @@ case 'websocket_status':
     // Get process info using port-based lookup (reliable, no self-matching issue)
     $pid = null;
     $uptime = null;
-    if ($running) {
+    // Without exec() (shared hosting) only the port check is possible.
+    if ($running && function_exists('exec') === true) {
         // lsof finds the PID of the process listening on this port
         $pidOutput = @exec(sprintf('lsof -ti tcp:%d -sTCP:LISTEN 2>/dev/null | head -1', $wsPort));
         if (!empty($pidOutput)) {
@@ -4397,6 +4398,17 @@ case 'websocket_start':
             array(
                 'error' => true,
                 'message' => 'WebSocket service management is not supported on Windows.',
+            ),
+            'encode'
+        );
+        break;
+    }
+
+    if (function_exists('exec') === false) {
+        echo prepareExchangedData(
+            array(
+                'error' => true,
+                'message' => 'WebSocket service management needs exec(), which is disabled on this server.',
             ),
             'encode'
         );
@@ -4536,6 +4548,17 @@ case 'websocket_stop':
             array(
                 'error' => true,
                 'message' => 'WebSocket service management is not supported on Windows.',
+            ),
+            'encode'
+        );
+        break;
+    }
+
+    if (function_exists('exec') === false) {
+        echo prepareExchangedData(
+            array(
+                'error' => true,
+                'message' => 'WebSocket service management needs exec(), which is disabled on this server.',
             ),
             'encode'
         );

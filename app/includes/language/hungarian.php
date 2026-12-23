@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Új feladat hozzáadása',
     'tasks_cron_not_running' => 'A Cron feladat nincs beállítva. Kérjük szerkessze a crontab-ot a szerver felhasználóval (általában www-data) a <code>crontab -u www-data -e</code> paranccsal.<br>Vagy nyomja meg a gombot az automatikus létrehozás megkísérlésére.',
     'tasks_cron_running' => 'A Cron feladat helyesen be van állítva',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Jelenleg betöltött verzió',
     'generate_new_keys' => 'Új kulcsok generálása',
     'generate_new_keys_info' => 'A folytatással új titkosítási kulcsokat generál minden objektumhoz, amelyhez hozzáfér. Ezt csak akkor szabad megtenni, ha nem látja a jelszavakat.',

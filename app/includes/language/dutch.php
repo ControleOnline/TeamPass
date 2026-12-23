@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Voeg nieuwe taak toe',
     'tasks_cron_not_running' => 'Cron job is niet ingesteld. Bewerk crontab met <code>crontab -u www-data -e</code>',
     'tasks_cron_running' => 'Cron job is correct ingesteld',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Huidige geladen versie',
     'generate_new_keys' => 'Genereer nieuwe sleutels',
     'generate_new_keys_info' => 'Door door te gaan, genereert u nieuwe versleutelingssleutels',

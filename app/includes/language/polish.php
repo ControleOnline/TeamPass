@@ -847,6 +847,8 @@ return array(
     'add_new_job' => 'Dodaj nowe zadanie',
     'tasks_cron_not_running' => 'Zadanie Cron nie jest ustawione. Należy edytować crontab z użytkownikiem serwera (zwykle www-data) za pomocą polecenia <code>crontab -u www-data -e</code>.<br>Lub naciśnij przycisk, aby spróbować utworzyć ją automatycznie.',
     'tasks_cron_running' => 'Zadanie Cron zostało poprawnie utworzone',
+    'tasks_mode_inline' => 'Execution mode: inline. exec() / proc_open() are disabled on this server, so the scheduler runs the tasks one at a time inside its own PHP process. Schedule it with cron (php app/sources/scheduler.php) or, if your host only allows web requests, with public/cron.php (see the Tasks documentation).',
+    'tasks_mode_processes' => 'Execution mode: separate processes.',
     'currently_using_version' => 'Aktualna wersja',
     'generate_new_keys' => 'Wygeneruj nowe klucze',
     'generate_new_keys_info' => 'Kontynuując, wygenerujesz nowe klucze szyfrowania dla wszystkich obiektów, do których masz dostęp. Należy to zrobić tylko wtedy, gdy nie ma wyświetlonego hasła.',
