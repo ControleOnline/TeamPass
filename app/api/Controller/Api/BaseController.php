@@ -186,7 +186,7 @@ class BaseController
         $request = symfonyRequest::createFromGlobals();
 
         // Priority 1: JSON body — returned as-is (no HTML escaping; passwords must not be mangled)
-        if ($request->getContentTypeFormat() === 'json') {
+        if ($request->getContentTypeFormat() === 'json' && trim((string) $request->getContent()) !== '') {
             return $request->toArray();
         }
 
