@@ -381,9 +381,9 @@ function formatItemTotpForExport(
  * the server. The TOTP profile (algorithm, digits, period) is not secret and
  * is kept.
  *
- * @param array<int, array<string, mixed>> $items Item payloads from ItemModel::getItems()
+ * @param array<int, mixed> $items Item payloads from ItemModel::getItems() (non-array entries are kept as-is)
  *
- * @return array<int, array<string, mixed>> Same payloads, `totp` emptied, `has_otp` added
+ * @return array<int, mixed> Same payloads, `totp` emptied, `has_otp` added
  */
 function itemsWithoutTotpSecret(#[SensitiveParameter] array $items): array
 {
