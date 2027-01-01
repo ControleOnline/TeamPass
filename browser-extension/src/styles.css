@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; --accent: #2563eb; --muted: #6b7280; --danger: #b91c1c; --ok: #15803d; }
+* { box-sizing: border-box; }
+body { font: 13px/1.4 system-ui, sans-serif; margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; padding: 4px 8px; border: 1px solid #9ca3af; border-radius: 4px; background: transparent; color: inherit; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+label { display: block; margin: 6px 0; }
+label input, label select, label textarea { display: block; width: 100%; margin-top: 2px; padding: 4px 6px; }
+.muted { color: var(--muted); }
+.message { margin: 6px 10px; padding: 6px 8px; border-radius: 4px; background: #eff6ff; color: #1e3a8a; }
+.message.error { background: #fef2f2; color: var(--danger); }
+.message.ok { background: #f0fdf4; color: var(--ok); }

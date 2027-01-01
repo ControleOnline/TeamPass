@@ -3,7 +3,7 @@ app/api/Controller/Api/AuthController.php c436f7f92546a424a36fd96830370d47
 app/api/Controller/Api/BaseController.php 525551279f0a2adfe93572887d0710b6
 app/api/Controller/Api/DevicePairingController.php 3eb77a567a8af32da6b355dd55fc4829
 app/api/Controller/Api/FolderController.php 2e84295a6937e5aa057bb85ef06dcd5d
-app/api/Controller/Api/ItemController.php 6896ef27316cbe447accaf5f8abed972
+app/api/Controller/Api/ItemController.php fc0c920797ed75de82c55502680ae644
 app/api/Controller/Api/MiscController.php 4dcb4088e03b05862e0833b97b1f9339
 app/api/Controller/Api/OfflineVaultController.php cf083edded3ec1527297bc1d45aea340
 app/api/Controller/Api/SecureSendController.php d0402747e77d549d2084a5f95523a90d
@@ -22,12 +22,12 @@ app/api/Model/Operation.php 251ba3351d4324f9a031daccc000769c
 app/api/Model/UserModel.php c65b35e66fc7178a1862e80309d4829e
 app/api/Model/WebauthnModel.php 0b4ef6e5556c680f4bcad7706db1620a
 app/api/Model/index.html 5f1f28d1adcb7eac03989f0ca3e7068e
-app/api/inc/bootstrap.php d9e3eba8a0548415845e9ee5049e010d
+app/api/inc/bootstrap.php 198ed7ddefdc2eeb98aa0e5d602ca876
 app/api/inc/encryption_utils.php a4a3ad303c64d32d5be1942ed97eb33b
 app/api/inc/index.html 5f1f28d1adcb7eac03989f0ca3e7068e
 app/api/inc/jwt_utils.php 46002bb51b7b522e8e0cdfa91517a965
 app/api/index.php 2f9ae8462718ce9fb6f91b402e1ad27a
-app/api/openapi.json f64b2d17cbefbe9a6766a6fe6ada02ba
+app/api/openapi.json a30dbaad832abcadfadf5a154d28d48c
 app/config/.htaccess 81594a7af3d0a392c24aada056204b79
 app/config/emails_templates.php d925efa30cebb52756627876288f3bf8
 app/config/include.php 7b7db0f196bba3407e1bff02ea5b60ec
@@ -493,7 +493,7 @@ app/sources/favourites.queries.php d60b5681545670cbfb6fdad84cbdb00a
 app/sources/fields.queries.php 13a38758273044862b260fb7226f1315
 app/sources/file_integrity.functions.php 897e2cab5f5d41e434a04db880274eb7
 app/sources/file_permissions.functions.php 40af6b86d2a552150447485f3413ff14
-app/sources/file_scope.functions.php 45fbf21fa3bcf307366f2c7b4d8c4d6a
+app/sources/file_scope.functions.php e37fbd68605b679ef0892daed7f37597
 app/sources/find.functions.php 34c8506e1ace2c210df7e28cba72d73f
 app/sources/find.queries.php c14c774d7a06a71e5953f7d55190c298
 app/sources/folder_cache_logic.php 92a899a9c43c536f5f72261fefc4d94f
@@ -545,7 +545,7 @@ app/sources/oauth2_test_user_logic.php d5d5ef9d42cf61d1d924898cf951015b
 app/sources/offline_vault_api_logic.php 7e85e0a8e987f06882990120585deb47
 app/sources/operational_statistics_logic.php eb325a4796a7b004844bb1ce45969ae5
 app/sources/options_favorites.queries.php df1f9e5c9db97dfa155278d35f1b65a0
-app/sources/otp.functions.php 92fd4f6e789553385ddc971e23b36ff6
+app/sources/otp.functions.php 256e14e58b20bff333930dd3a930367e
 app/sources/otv_render_logic.php 5f29dff48b742baca4dd78f943ea0438
 app/sources/palette.functions.php fb676a24bba4ee442b2b5b18b2914b49
 app/sources/palette.queries.php 8f24b583ccba8295218833414e5e2747

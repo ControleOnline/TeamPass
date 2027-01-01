@@ -371,3 +371,29 @@ function formatItemTotpForExport(
         return '';
     }
 }
+
+/**
+ * Drop the TOTP secret from item payloads returned by the API.
+ *
+ * Used by item/get when the client asks for omit_totp=1 (browser extension
+ * filling a login form): the client only learns whether the item has a TOTP
+ * and reads the current code through item/getOtp, so the seed never leaves
+ * the server. The TOTP profile (algorithm, digits, period) is not secret and
+ * is kept.
+ *
+ * @param array<int, array<string, mixed>> $items Item payloads from ItemModel::getItems()
+ *
+ * @return array<int, array<string, mixed>> Same payloads, `totp` emptied, `has_otp` added
+ */
+function itemsWithoutTotpSecret(#[SensitiveParameter] array $items): array
+{
+    foreach ($items as $index => $item) {
+        if (is_array($item) === false) {
+            continue;
+        }
+        $items[$index]['has_otp'] = isset($item['totp']) && (string) $item['totp'] !== '' ? 1 : 0;
+        $items[$index]['totp'] = '';
+    }
+
+    return $items;
+}

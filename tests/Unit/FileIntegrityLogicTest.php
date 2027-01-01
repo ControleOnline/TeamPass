@@ -174,6 +174,14 @@ class FileIntegrityLogicTest extends TestCase
         self::assertFalse(tpFileScopeIsRepositoryArtifact('app/mcp/index.php'));
     }
 
+    public function testBrowserExtensionIsARepositoryArtifact(): void
+    {
+        // The browser extension is loaded into the browser, never deployed with the app.
+        self::assertTrue(tpFileScopeIsRepositoryArtifact('browser-extension/manifest.json'));
+        self::assertTrue(tpFileScopeIsRepositoryArtifact('browser-extension/src/background/service-worker.js'));
+        self::assertFalse(tpFileScopeIsRepositoryArtifact('app/browser-extension/index.php'));
+    }
+
     public function testTopLevelHiddenDirectoriesAreRepositoryArtifacts(): void
     {
         // Enumerated today.

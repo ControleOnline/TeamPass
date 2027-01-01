@@ -204,6 +204,8 @@ the current revision in the prunable journal. Returned everywhere `revision` is 
 
 **Item-level restriction:** an item narrowed after creation to a subset of users (`items.restricted_to`) or of roles (`restriction_to_roles`) is **omitted** for a caller outside that subset, exactly like the web refuses to open it. Folder membership and the presence of a sharekey do not express the restriction — narrowing an item never revokes the sharekey an excluded user already holds — so this is a distinct check, enforced at the single read choke point `ItemModel::getItems()` and therefore shared by `item/get`, `item/inFolders` and `item/changes`. The `manager_edit` derogation is **not** honoured: it only ever widened the item card on the web, never the password itself. `X-Total-Count` counts the same predicate.
 
+**`omit_totp=1`:** `totp` is returned empty and `has_otp` (`0`|`1`) is added (`itemsWithoutTotpSecret()`, `otp.functions.php`). For clients that fetch credentials to fill a form and must not hold the TOTP seed (browser extension); they read the code through `item/getOtp`. Without it, `totp` carries the **decrypted seed**, as before.
+
 **LIKE search:** `label` and `description` use equality by default. Set `like=1` for a substring search. The `%` and `_` characters in the input are escaped.
 
 ---
@@ -232,6 +234,26 @@ Find items by URL match.
 **Response:** array of `{ id, revision, revision_changed_at, label, login, url, folder_id, has_otp, favicon_url }`. Empty result → `200` + `[]`.
 
 **Permissions:** `allowed_to_read` + the item-level restriction described under `item/get` (this endpoint builds its own query, so the predicate is applied there).
+
+---
+
+### `GET /api/item/otpItems`
+
+List the items the caller can read that carry an **enabled** TOTP — the list an authenticator
+client (browser extension) shows before asking for codes.
+
+**Params:** optional `folders` (comma-separated positive IDs, optionally bracketed, no recursion).
+Anything else in it → `400`.
+
+**Response:** array with the `findByUrl` shape (`{ id, revision, revision_changed_at, label, login,
+url, folder_id, has_otp: 1, favicon_url }`), ordered by label. `Cache-Control: no-store`. Empty → `200` + `[]`.
+
+**Rule: this path never selects nor decrypts the TOTP secret or the password, and loads no session
+key** — the current code comes from `item/getOtp`, which re-checks access per item. Visibility is
+the same as `item/summaries` (`getLiveItemReadScope()` + `getItemRestrictionSqlConstraint()` +
+non-empty sharekey). Guarded by `tests/Unit/ItemOmitTotpTest.php`.
+
+**Permissions:** `allowed_to_read` (`'otpItems'` is in the `checkUSerCRUDRights()` read whitelist).
 
 ---
 

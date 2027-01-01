@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>TeamPass — opções</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    body { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    fieldset { border: 1px solid #d1d5db; border-radius: 6px; margin: 16px 0; padding: 12px 16px; }
+    legend { font-weight: 600; padding: 0 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { text-align: left; padding: 4px; border-bottom: 1px solid #f3f4f6; }
+    td input, td select { width: 100%; }
+    .row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+    .row label { flex: 1; min-width: 160px; }
+  </style>
+</head>
+<body>
+  <h1>TeamPass — opções</h1>
+  <p id="message" class="message" hidden></p>
+
+  <form id="server-form">
+    <fieldset>
+      <legend>Servidor</legend>
+      <label>Endereço do TeamPass (HTTPS)
+        <input id="base-url" placeholder="https://pass.example.com" required>
+      </label>
+      <label>Forma de entrar
+        <select id="auth-mode">
+          <option value="apikey">Login + senha + chave de API do TeamPass</option>
+          <option value="token">Login + token pessoal (usuário SSO / OAuth2)</option>
+        </select>
+      </label>
+      <label>Encerrar a sessão depois de quantos minutos sem uso
+        <input id="idle-minutes" type="number" min="1" max="480" step="1">
+      </label>
+      <p class="muted">A extensão só ganha acesso a este endereço (o Chrome pede a sua confirmação). Nenhuma senha, chave ou código fica guardado: só o endereço, o seu login e as preferências abaixo.</p>
+      <button type="submit" class="primary">Salvar</button>
+    </fieldset>
+  </form>
+
+  <fieldset>
+    <legend>Empresas (seletor no topo do popup)</legend>
+    <p class="muted">Dê o nome da empresa a cada pasta raiz compartilhada. Pastas com o mesmo nome formam uma empresa. Sem nome, a pasta vira uma empresa com o próprio título. Precisa estar logado.</p>
+    <button id="load-folders">Carregar pastas do TeamPass</button>
+    <table id="companies" hidden>
+      <thead><tr><th>Pasta raiz</th><th>Empresa</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button id="save-companies" class="primary" hidden>Salvar empresas</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Regras de destino (onde salvar senhas e autenticadores)</legend>
+    <p class="muted">Ordem: regra do site &gt; e-mail exato &gt; domínio do e-mail &gt; perguntar. Ex.: <code>ana@gmail.com</code> → Pessoal; domínio <code>controleonline.com</code> → Empresa: Controle Online.</p>
+    <table id="rules">
+      <thead><tr><th>Tipo</th><th>Valor</th><th>Destino</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row">
+      <label>Tipo
+        <select id="rule-type">
+          <option value="email">E-mail exato</option>
+          <option value="domain">Domínio do e-mail</option>
+          <option value="site">Site</option>
+        </select>
+      </label>
+      <label>Valor <input id="rule-match" placeholder="ana@example.com, example.com ou painel.site.com.br"></label>
+      <label>Destino <select id="rule-destination"></select></label>
+      <button id="add-rule">Adicionar</button>
+    </div>
+  </fieldset>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
