@@ -802,6 +802,12 @@ class ItemController extends BaseController
                     $arrItems = $itemModel->getItems(
                         $sqlExtra, $sqlLimit, $userPrivateKey, $userData['id'], $showItem, $sqlOffset, $sqlParams, $this->settings
                     );
+                    // omit_totp=1: a client that fetches the credentials to fill a login form
+                    // (browser extension) must not receive the TOTP seed; it reads the
+                    // current code through item/getOtp instead.
+                    if ((string) ($arrQueryStringParams['omit_totp'] ?? '') === '1') {
+                        $arrItems = itemsWithoutTotpSecret($arrItems);
+                    }
                     $responseData = json_encode($arrItems);
                     // Pagination contract only applies to searches (a get-by-id is a single resource)
                     if ($showItem === false) {
@@ -1124,6 +1130,101 @@ class ItemController extends BaseController
         }
     }
     //end findByUrlAction()
+
+
+    /**
+     * List the items the caller can read that carry an enabled TOTP.
+     *
+     * Navigation metadata only, for authenticator clients (browser extension): the TOTP
+     * secret is never selected nor decrypted here, no password is decrypted, and no
+     * session key is loaded. The current code is fetched per item with item/getOtp, which
+     * applies the same access checks. Same visibility as item/summaries: live folder
+     * grants, personal tree of the caller only, item-level restriction, usable sharekey.
+     *
+     * Optional `folders` filter (comma-separated positive ids, optionally bracketed).
+     *
+     * @param array $userData User data from JWT token
+     * @return void
+     */
+    public function otpItemsAction(array $userData): void
+    {
+        header('Cache-Control: no-store');
+        $request = symfonyRequest::createFromGlobals();
+        if ($request->getRealMethod() !== 'GET') {
+            $this->sendProblem(405, 'Method not supported', ['Allow: GET']);
+            return;
+        }
+
+        $requested = [];
+        $arrQueryStringParams = $this->getQueryStringParams();
+        if (isset($arrQueryStringParams['folders']) === true && $arrQueryStringParams['folders'] !== '') {
+            if (!is_scalar($arrQueryStringParams['folders'])) {
+                $this->sendProblem(400, 'Invalid folders filter');
+                return;
+            }
+            $list = trim((string) $arrQueryStringParams['folders']);
+            if (str_starts_with($list, '[') && str_ends_with($list, ']')) {
+                $list = substr($list, 1, -1);
+            }
+            foreach (explode(',', $list) as $value) {
+                $value = trim($value);
+                if (preg_match('/\A[1-9][0-9]{0,18}\z/', $value) !== 1) {
+                    $this->sendProblem(400, 'Invalid folders filter');
+                    return;
+                }
+                $requested[(int) $value] = (int) $value;
+            }
+        }
+
+        try {
+            $folderAccessModel = new FolderAccessModel();
+            $userId = (int) $userData['id'];
+            $scope = $folderAccessModel->getLiveItemReadScope($userData, $this->settings);
+            $sql = 'SELECT i.id, i.id_tree, i.label, i.login, i.url, i.favicon_url,
+                    i.revision, i.revision_changed_at
+                FROM ' . prefixTable('items') . ' AS i
+                INNER JOIN ' . prefixTable('items_otp') . ' AS o ON (o.item_id = i.id AND o.enabled = 1)
+                WHERE i.deleted_at IS NULL
+                AND EXISTS (SELECT 1 FROM ' . prefixTable('sharekeys_items') . ' AS sk
+                    WHERE sk.object_id = i.id AND sk.user_id = %i_user AND sk.share_key <> \'\')'
+                . $scope['sql']
+                . $folderAccessModel->getItemRestrictionSqlConstraint('i', $userId);
+            $params = ['user' => $userId] + $scope['params'];
+            if ($requested !== []) {
+                $sql .= ' AND i.id_tree IN %li_requested';
+                $params['requested'] = array_values($requested);
+            }
+            $sql .= ' ORDER BY i.label ASC, i.id ASC';
+
+            $ret = [];
+            foreach (DB::query($sql, $params) as $row) {
+                $ret[] = [
+                    'id' => (int) $row['id'],
+                    'revision' => (int) $row['revision'],
+                    'revision_changed_at' => $row['revision_changed_at'] === null
+                        ? null
+                        : (int) $row['revision_changed_at'],
+                    'label' => storedTextSearchDecode((string) $row['label']),
+                    'login' => storedTextSearchDecode((string) $row['login']),
+                    'url' => storedTextSearchDecode((string) $row['url']),
+                    'folder_id' => (int) $row['id_tree'],
+                    'has_otp' => 1,
+                    'favicon_url' => (string) $row['favicon_url'],
+                ];
+            }
+            if ($ret !== []) {
+                $this->markApiFunctionalActivity($userData);
+            }
+            $this->sendOutput(json_encode($ret, JSON_THROW_ON_ERROR), [
+                'Content-Type: application/json',
+                'HTTP/1.1 200 OK',
+            ]);
+        } catch (Throwable $e) {
+            self::logReadFailure(__METHOD__, $e);
+            $this->sendProblem(500, 'Something went wrong. Please contact support.');
+        }
+    }
+    //end otpItemsAction()
 
 
     /**

@@ -252,6 +252,18 @@
                         }
                     },
                     {
+                        "name": "omit_totp",
+                        "in": "query",
+                        "description": "1 = return an empty totp (the TOTP secret is never sent) plus has_otp (0|1). For clients that fill login forms and read the current code through item/getOtp.",
+                        "schema": {
+                            "type": "integer",
+                            "enum": [
+                                0,
+                                1
+                            ]
+                        }
+                    },
+                    {
                         "$ref": "#/components/parameters/limit"
                     },
                     {
@@ -467,6 +479,57 @@
                 "responses": {
                     "200": {
                         "description": "Matching items (empty array when none)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ItemSummary"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/BadRequest"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/MethodNotAllowed"
+                    },
+                    "500": {
+                        "$ref": "#/components/responses/InternalError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/RateLimited"
+                    }
+                }
+            }
+        },
+        "/item/otpItems": {
+            "get": {
+                "operationId": "itemOtpItems",
+                "summary": "List readable items that carry an enabled TOTP",
+                "description": "Navigation metadata for authenticator clients. The TOTP secret and the password are never returned nor decrypted; read the current code with item/getOtp. Same visibility as item/summaries (live folder grants, own personal tree only, item-level restriction, usable sharekey).",
+                "parameters": [
+                    {
+                        "name": "folders",
+                        "in": "query",
+                        "description": "Optional. Positive decimal folder IDs separated by commas, optionally enclosed in brackets. No recursion.",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "12,34"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Items with TOTP (empty array when none)",
                         "content": {
                             "application/json": {
                                 "schema": {

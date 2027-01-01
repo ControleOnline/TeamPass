@@ -648,6 +648,32 @@ curl -X GET "https://your-teampass.com/api/index.php/item/getOtp?id=123" \
 
 ---
 
+### List items with a TOTP {#otp-items}
+
+> 📋 Lists the items you can read that have an enabled TOTP, without their secret or password
+
+| Info | Description |
+| ---- | ----------- |
+| **Endpoint** | `item/otpItems` |
+| **Method** | GET |
+| **URL** | `<Teampass URL>/api/index.php/item/otpItems` |
+| **Parameters** | `folders`: optional, comma-separated folder IDs |
+| **Headers** | `Authorization: Bearer <token>` |
+
+Returns the same fields as `item/findByUrl` (`id`, `label`, `login`, `url`, `folder_id`, `has_otp`, ...).
+The TOTP secret is never returned: get the current code of each item with `item/getOtp`.
+
+Tip: `item/get?id=123&omit_totp=1` returns the item with an empty `totp` and a `has_otp` flag, for
+clients that fill a login form and must not hold the TOTP secret.
+
+**Example:**
+```bash
+curl -X GET "https://your-teampass.com/api/index.php/item/otpItems?folders=12,34" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+---
+
 ### Create an item {#create-item}
 
 > 📋 Creates a new item based upon provided parameters

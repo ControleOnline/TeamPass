@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "TeamPass Authenticator",
+  "short_name": "TeamPass",
+  "version": "0.1.0",
+  "description": "TOTP codes and passwords from your own TeamPass, filled only when you click.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "activeTab", "scripting", "alarms", "clipboardWrite"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TeamPass",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

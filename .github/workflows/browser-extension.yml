@@ -1,0 +1,42 @@
+name: Browser extension
+
+on:
+  push:
+    branches: [master, develop]
+    paths: ['browser-extension/**', '.github/workflows/browser-extension.yml']
+  pull_request:
+    paths: ['browser-extension/**', '.github/workflows/browser-extension.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-extension-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Browser extension tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '22', '24']
+    defaults:
+      run:
+        working-directory: browser-extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # No dependency: plain JavaScript modules, tested with the built-in runner.
+      - run: npm test
+      - name: Syntax check and manifest
+        run: |
+          set -euo pipefail
+          for f in $(find src -name '*.js'); do node --check "$f"; done
+          node -e "const m = JSON.parse(require('fs').readFileSync('manifest.json', 'utf8')); if (m.manifest_version !== 3) process.exit(1)"
+      - name: No console logging in the extension
+        run: |
+          if grep -rn "console\." src; then echo "::error::console.* is not allowed (secrets must never reach the console)"; exit 1; fi

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>TeamPass</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>TeamPass</strong>
+    <select id="group" title="Empresa / pasta" hidden></select>
+    <button id="refresh" class="icon" title="Atualizar" hidden>&#8635;</button>
+    <button id="options" class="icon" title="Opções">&#9881;</button>
+  </header>
+
+  <p id="message" class="message" hidden></p>
+
+  <section id="setup" hidden>
+    <p>Configure o endereço do seu TeamPass nas opções da extensão.</p>
+    <button id="open-options" class="primary">Abrir opções</button>
+  </section>
+
+  <form id="login" hidden autocomplete="off">
+    <p class="muted" id="login-server"></p>
+    <label>Login <input id="login-name" required autocomplete="username"></label>
+    <div id="apikey-fields">
+      <label>Senha <input id="login-password" type="password" autocomplete="current-password"></label>
+      <label>Chave de API <input id="login-apikey" type="password" autocomplete="off"></label>
+    </div>
+    <div id="token-fields" hidden>
+      <label>Token pessoal (SSO) <input id="login-token" type="password" autocomplete="off"></label>
+    </div>
+    <button type="submit" class="primary">Entrar</button>
+  </form>
+
+  <main id="main" hidden>
+    <input id="search" type="search" placeholder="Buscar por nome, login ou site" autocomplete="off">
+    <section id="site-section" hidden>
+      <h2>Neste site <span id="tab-host" class="muted"></span></h2>
+      <ul id="site-list" class="list"></ul>
+    </section>
+    <section>
+      <h2>Autenticadores</h2>
+      <p id="otp-fallback" class="muted" hidden>Este TeamPass não tem a lista completa (item/otpItems): mostrando só os do site aberto.</p>
+      <ul id="otp-list" class="list"></ul>
+      <p id="otp-empty" class="muted" hidden>Nenhum autenticador encontrado.</p>
+    </section>
+    <footer class="bar">
+      <button id="add">+ Adicionar autenticador</button>
+      <button id="logout">Sair</button>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
