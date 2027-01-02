@@ -1,6 +1,6 @@
 {
   "name": "teampass-browser-extension",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Chrome extension (Manifest V3) that uses TeamPass as password vault and TOTP authenticator",
   "license": "GPL-3.0",
