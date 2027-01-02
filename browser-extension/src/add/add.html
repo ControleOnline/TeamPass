@@ -12,12 +12,12 @@
 </head>
 <body>
   <h1 data-i18n="addHeading"></h1>
-  <p class="muted" data-i18n="addIntro"></p>
   <p id="message" class="message" hidden></p>
 
   <form id="form" autocomplete="off">
     <fieldset>
       <legend data-i18n="addKeyLegend"></legend>
+      <details class="help"><summary data-i18n="helpToggle" data-i18n-title="helpTitle"></summary><p class="muted" data-i18n="addIntro"></p></details>
       <label><span data-i18n="addSecretLabel"></span>
         <textarea id="secret" rows="3" spellcheck="false" required data-i18n-placeholder="addSecretPlaceholder"></textarea>
       </label>

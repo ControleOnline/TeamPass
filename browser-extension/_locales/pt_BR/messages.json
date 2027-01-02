@@ -122,7 +122,7 @@
     "message": "Este TeamPass não tem a lista completa (item/otpItems): mostrando só os do site aberto."
   },
   "popupOtpEmpty": {
-    "message": "Nenhum autenticador encontrado."
+    "message": "Nenhum autenticador encontrado. Limpe a busca ou adicione um novo."
   },
   "popupAdd": {
     "message": "+ Adicionar autenticador"
@@ -338,7 +338,7 @@
     "message": "Encerrar a sessão depois de quantos minutos sem uso"
   },
   "optionsServerHint": {
-    "message": "A extensão só ganha acesso a este endereço (o Chrome pede a sua confirmação). Nenhuma senha, chave ou código fica guardado: só o endereço, o seu login e as preferências abaixo."
+    "message": "A extensão só ganha acesso a este endereço (o Chrome pede a sua confirmação). Ela guarda só o endereço, o seu login e as preferências abaixo."
   },
   "optionsCompanies": {
     "message": "Empresas (seletor no topo do popup)"
@@ -522,5 +522,17 @@
   },
   "errFolder": {
     "message": "Escolha a pasta de destino."
+  },
+  "helpToggle": {
+    "message": "?"
+  },
+  "helpTitle": {
+    "message": "Ajuda"
+  },
+  "optionsServerNote": {
+    "message": "Nenhuma senha, chave ou código fica guardado na extensão."
+  },
+  "optionsRulesEmpty": {
+    "message": "Nenhuma regra ainda. Sem regra, a extensão pergunta onde salvar."
   }
 }

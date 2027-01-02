@@ -45,6 +45,9 @@ function renderDestinations() {
 }
 
 function renderRules() {
+  // Empty state instead of a header-only table (the add form below repeats the same labels).
+  $('rules').hidden = settings.rules.length === 0
+  $('rules-empty').hidden = settings.rules.length > 0
   const body = $('rules').querySelector('tbody')
   const labels = { email: t('ruleEmail'), domain: t('ruleDomain'), site: t('ruleSite') }
   body.replaceChildren(...settings.rules.map((rule, index) => el('tr', {},

@@ -119,3 +119,15 @@ test('the hidden attribute wins over display rules on every page', () => {
     assert.ok(first && first[1].endsWith('styles.css'), `${relative(ROOT, f)} must load styles.css first`)
   }
 })
+
+// Design/UX (#3): explanations sit behind a "?" help toggle, never as paragraphs in the page body.
+test('section explanations only inside the help toggle; rules have an empty state', () => {
+  const hints = ['optionsServerHint', 'optionsCompaniesHint', 'optionsRulesHint', 'addIntro']
+  const pages = files(SRC, '.html').map(read).join('\n')
+  for (const key of hints) {
+    const uses = [...pages.matchAll(new RegExp(`<[^>]*data-i18n="${key}"`, 'g'))]
+    assert.equal(uses.length, 1, key)
+    assert.match(pages, new RegExp(`<details class="help"><summary[^>]*></summary><p class="muted" data-i18n="${key}"></p></details>`), key)
+  }
+  assert.match(read(join(SRC, 'options/options.html')), /id="rules-empty"[^>]*data-i18n="optionsRulesEmpty"/)
+})

@@ -19,4 +19,5 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin: 
 .countdown > span { display: block; height: 100%; background: var(--accent); transition: width 1s linear; }
 .countdown.low > span { background: var(--danger); }
 .confirm { grid-column: 1 / span 2; font-size: 12px; }
+#otp-fallback, #otp-empty { margin: 8px 10px; }
 .confirm button { margin: 4px 4px 0 0; }
