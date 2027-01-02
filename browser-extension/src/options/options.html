@@ -21,6 +21,7 @@
   <form id="server-form">
     <fieldset>
       <legend data-i18n="optionsServer"></legend>
+      <details class="help"><summary data-i18n="helpToggle" data-i18n-title="helpTitle"></summary><p class="muted" data-i18n="optionsServerHint"></p></details>
       <label><span data-i18n="optionsBaseUrl"></span>
         <input id="base-url" placeholder="https://pass.example.com" required>
       </label>
@@ -33,14 +34,14 @@
       <label><span data-i18n="optionsIdle"></span>
         <input id="idle-minutes" type="number" min="1" max="480" step="1">
       </label>
-      <p class="muted" data-i18n="optionsServerHint"></p>
+      <p class="muted" data-i18n="optionsServerNote"></p>
       <button type="submit" class="primary" data-i18n="actionSave"></button>
     </fieldset>
   </form>
 
   <fieldset>
     <legend data-i18n="optionsCompanies"></legend>
-    <p class="muted" data-i18n="optionsCompaniesHint"></p>
+    <details class="help"><summary data-i18n="helpToggle" data-i18n-title="helpTitle"></summary><p class="muted" data-i18n="optionsCompaniesHint"></p></details>
     <button id="load-folders" data-i18n="optionsLoadFolders"></button>
     <table id="companies" hidden>
       <thead><tr><th data-i18n="optionsRootFolder"></th><th data-i18n="optionsCompany"></th></tr></thead>
@@ -51,8 +52,9 @@
 
   <fieldset>
     <legend data-i18n="optionsRules"></legend>
-    <p class="muted" data-i18n="optionsRulesHint"></p>
-    <table id="rules">
+    <details class="help"><summary data-i18n="helpToggle" data-i18n-title="helpTitle"></summary><p class="muted" data-i18n="optionsRulesHint"></p></details>
+    <p id="rules-empty" class="muted" data-i18n="optionsRulesEmpty" hidden></p>
+    <table id="rules" hidden>
       <thead><tr><th data-i18n="fieldType"></th><th data-i18n="fieldValue"></th><th data-i18n="fieldDestination"></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
