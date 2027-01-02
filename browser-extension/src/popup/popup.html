@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>TeamPass</title>
@@ -9,46 +9,46 @@
 <body>
   <header class="bar">
     <strong>TeamPass</strong>
-    <select id="group" title="Empresa / pasta" hidden></select>
-    <button id="refresh" class="icon" title="Atualizar" hidden>&#8635;</button>
-    <button id="options" class="icon" title="Opções">&#9881;</button>
+    <select id="group" data-i18n-title="popupGroupTitle" hidden></select>
+    <button id="refresh" class="icon" data-i18n-title="popupRefresh" hidden>&#8635;</button>
+    <button id="options" class="icon" data-i18n-title="popupOptions">&#9881;</button>
   </header>
 
   <p id="message" class="message" hidden></p>
 
   <section id="setup" hidden>
-    <p>Configure o endereço do seu TeamPass nas opções da extensão.</p>
-    <button id="open-options" class="primary">Abrir opções</button>
+    <p data-i18n="popupSetupText"></p>
+    <button id="open-options" class="primary" data-i18n="popupOpenOptions"></button>
   </section>
 
   <form id="login" hidden autocomplete="off">
     <p class="muted" id="login-server"></p>
-    <label>Login <input id="login-name" required autocomplete="username"></label>
+    <label><span data-i18n="fieldLogin"></span> <input id="login-name" required autocomplete="username"></label>
     <div id="apikey-fields">
-      <label>Senha <input id="login-password" type="password" autocomplete="current-password"></label>
-      <label>Chave de API <input id="login-apikey" type="password" autocomplete="off"></label>
+      <label><span data-i18n="fieldPassword"></span> <input id="login-password" type="password" autocomplete="current-password"></label>
+      <label><span data-i18n="fieldApiKey"></span> <input id="login-apikey" type="password" autocomplete="off"></label>
     </div>
     <div id="token-fields" hidden>
-      <label>Token pessoal (SSO) <input id="login-token" type="password" autocomplete="off"></label>
+      <label><span data-i18n="fieldSsoToken"></span> <input id="login-token" type="password" autocomplete="off"></label>
     </div>
-    <button type="submit" class="primary">Entrar</button>
+    <button type="submit" class="primary" data-i18n="popupSignIn"></button>
   </form>
 
   <main id="main" hidden>
-    <input id="search" type="search" placeholder="Buscar por nome, login ou site" autocomplete="off">
+    <input id="search" type="search" data-i18n-placeholder="popupSearch" autocomplete="off">
     <section id="site-section" hidden>
-      <h2>Neste site <span id="tab-host" class="muted"></span></h2>
+      <h2><span data-i18n="popupOnThisSite"></span> <span id="tab-host" class="muted"></span></h2>
       <ul id="site-list" class="list"></ul>
     </section>
     <section>
-      <h2>Autenticadores</h2>
-      <p id="otp-fallback" class="muted" hidden>Este TeamPass não tem a lista completa (item/otpItems): mostrando só os do site aberto.</p>
+      <h2 data-i18n="popupAuthenticators"></h2>
+      <p id="otp-fallback" class="muted" data-i18n="popupOtpFallback" hidden></p>
       <ul id="otp-list" class="list"></ul>
-      <p id="otp-empty" class="muted" hidden>Nenhum autenticador encontrado.</p>
+      <p id="otp-empty" class="muted" data-i18n="popupOtpEmpty" hidden></p>
     </section>
     <footer class="bar">
-      <button id="add">+ Adicionar autenticador</button>
-      <button id="logout">Sair</button>
+      <button id="add" data-i18n="popupAdd"></button>
+      <button id="logout" data-i18n="popupLogout"></button>
     </footer>
   </main>
   <script type="module" src="popup.js"></script>

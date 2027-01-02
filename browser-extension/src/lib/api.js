@@ -1,6 +1,8 @@
 // TeamPass REST API client used by the service worker. Tokens and passwords never
 // appear in thrown errors; the caller keeps the JWT in memory only.
 
+import { t } from './i18n.js'
+
 export class ApiError extends Error {
   constructor(status, message, code = '') {
     super(message)
@@ -10,16 +12,21 @@ export class ApiError extends Error {
   }
 }
 
-const MESSAGES = {
-  0: 'Não foi possível falar com o TeamPass (rede ou certificado).',
-  400: 'Pedido recusado pelo TeamPass.',
-  401: 'Sessão inválida ou credenciais recusadas.',
-  403: 'Sem permissão para isto no TeamPass.',
-  404: 'Não encontrado no TeamPass.',
-  409: 'Conflito: o item mudou no TeamPass.',
-  422: 'Dados recusados pelo TeamPass.',
-  429: 'Muitos pedidos; tente de novo em instantes.',
-  503: 'A API do TeamPass está desativada.'
+// Resolved on use (not at import) so the text follows the browser language.
+const MESSAGE_KEYS = {
+  0: 'apiErrNetwork',
+  400: 'apiErr400',
+  401: 'apiErr401',
+  403: 'apiErr403',
+  404: 'apiErr404',
+  409: 'apiErr409',
+  422: 'apiErr422',
+  429: 'apiErr429',
+  503: 'apiErr503'
+}
+
+function statusMessage(status) {
+  return MESSAGE_KEYS[status] ? t(MESSAGE_KEYS[status]) : t('apiErrStatus', status)
 }
 
 // Server messages that are safe and useful to show as they are (validation feedback).
@@ -50,7 +57,7 @@ export class TeamPassApi {
     if (body !== undefined) headers['Content-Type'] = 'application/json'
     if (auth) {
       const token = this.getToken()
-      if (!token) throw new ApiError(401, MESSAGES[401], 'no_session')
+      if (!token) throw new ApiError(401, statusMessage(401), 'no_session')
       headers.Authorization = `Bearer ${token}`
     }
     let res
@@ -64,7 +71,7 @@ export class TeamPassApi {
         redirect: 'error'
       })
     } catch {
-      throw new ApiError(0, MESSAGES[0], 'network')
+      throw new ApiError(0, statusMessage(0), 'network')
     }
     const text = await res.text()
     let data = null
@@ -79,7 +86,7 @@ export class TeamPassApi {
       const status = res.ok ? 400 : res.status
       const detail = safeDetail(data)
       const unknownRoute = status === 404 && /unknown route/i.test(detail)
-      const base = MESSAGES[status] ?? `Erro ${status} do TeamPass.`
+      const base = statusMessage(status)
       throw new ApiError(status, detail && status !== 401 ? `${base} ${detail}` : base, unknownRoute ? 'unknown_route' : '')
     }
     return data
@@ -88,14 +95,14 @@ export class TeamPassApi {
   /** Login with the user's own TeamPass login + password + API key. Returns { token, version }. */
   async authorize({ login, password, apikey }) {
     const data = await this.send('POST', 'authorize', { body: { login, password, apikey }, auth: false })
-    if (!data || typeof data.token !== 'string') throw new ApiError(401, MESSAGES[401])
+    if (!data || typeof data.token !== 'string') throw new ApiError(401, statusMessage(401))
     return { token: data.token, version: data.teampass_version ?? '' }
   }
 
   /** Login of an SSO (OAuth2) user with a personal access token. */
   async authorizeToken({ login, token }) {
     const data = await this.send('POST', 'authorizeToken', { body: { login, token }, auth: false })
-    if (!data || typeof data.token !== 'string') throw new ApiError(401, MESSAGES[401])
+    if (!data || typeof data.token !== 'string') throw new ApiError(401, statusMessage(401))
     return { token: data.token, version: data.teampass_version ?? '' }
   }
 
@@ -128,7 +135,7 @@ export class TeamPassApi {
   async getCredentials(id) {
     const data = await this.send('GET', 'item/get', { query: { id, omit_totp: 1 } })
     const item = Array.isArray(data) ? data[0] : null
-    if (!item) throw new ApiError(404, MESSAGES[404])
+    if (!item) throw new ApiError(404, statusMessage(404))
     const out = {
       id: Number(item.id),
       login: String(item.login ?? ''),

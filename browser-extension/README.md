@@ -85,11 +85,22 @@ After changing files, use **Reload** on `chrome://extensions`.
   `alarms` (idle check), `clipboardWrite` (copy), and the optional host permission of your
   TeamPass.
 
+## Languages and theme
+
+- Every text on screen comes from `_locales/<lang>/messages.json` (`pt_BR` and `en`;
+  `default_locale` is `en`). Pages mark nodes with `data-i18n`, `data-i18n-title` and
+  `data-i18n-placeholder`; scripts call `t(key, ...values)` from `src/lib/i18n.js`. The
+  manifest uses `__MSG_*__`. A new text = one key in **both** files.
+- Colors are CSS variables declared once in `src/styles.css`, with a light value and a dark
+  value (`prefers-color-scheme: dark`). Rules only use `var(--token)`.
+- `test/i18n.test.js` fails on text outside the locale files, a key missing in a locale, or a
+  hardcoded color.
+
 ## Tests
 
 ```bash
 cd browser-extension
-npm test        # node --test, no dependency to install
+npm test        # node --test with a chrome.i18n stub (pt_BR), no dependency to install
 ```
 
 Pure logic is covered: domain matching, `otpauth://` parsing, destination rules, company

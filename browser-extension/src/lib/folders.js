@@ -1,10 +1,11 @@
-// Groups shown in the selector at the top of the popup: Pessoal / each company / Todas.
+// Groups shown in the selector at the top of the popup: Personal / each company / All.
 //
 // A company is a name given to one or more shared root folders (options page). Without
 // configuration, each shared root folder is its own company. The groups include every
 // descendant folder, so the selector follows the TeamPass tree and its permissions.
 
 import { PERSONAL, companyDestination } from './destination.js'
+import { t } from './i18n.js'
 
 export const ALL = 'all'
 
@@ -59,11 +60,11 @@ export function buildGroups(folders, companies = {}) {
     .map((f) => Number(f.id))
   const personalIds = withDescendants(personalRoots, children)
   for (const f of folders) if (Number(f.is_personal)) personalIds.add(Number(f.id))
-  if (personalIds.size) groups.push({ id: PERSONAL, name: 'Pessoal', folderIds: personalIds })
+  if (personalIds.size) groups.push({ id: PERSONAL, name: t('groupPersonal'), folderIds: personalIds })
 
   const byCompany = new Map()
   for (const root of sharedRoots(folders)) {
-    const name = String(companies[root.id] ?? '').trim() || root.title || `Pasta ${root.id}`
+    const name = String(companies[root.id] ?? '').trim() || root.title || t('folderFallback', root.id)
     if (!byCompany.has(name)) byCompany.set(name, [])
     byCompany.get(name).push(root.id)
   }
@@ -71,7 +72,7 @@ export function buildGroups(folders, companies = {}) {
     groups.push({ id: companyDestination(name), name, folderIds: withDescendants(roots, children) })
   }
 
-  groups.push({ id: ALL, name: 'Todas', folderIds: null })
+  groups.push({ id: ALL, name: t('groupAll'), folderIds: null })
   return groups
 }
 

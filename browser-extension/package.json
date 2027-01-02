@@ -7,6 +7,6 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --import ./test/chrome-i18n-stub.js --test test/*.test.js"
   }
 }

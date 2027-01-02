@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "TeamPass Authenticator",
+  "name": "__MSG_extName__",
   "short_name": "TeamPass",
   "version": "0.1.0",
-  "description": "TOTP codes and passwords from your own TeamPass, filled only when you click.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "activeTab", "scripting", "alarms", "clipboardWrite"],
   "optional_host_permissions": ["https://*/*"],
@@ -12,7 +13,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "TeamPass",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "src/popup/popup.html"
   },
   "options_ui": {

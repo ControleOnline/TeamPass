@@ -10,6 +10,7 @@ import { resolveDestination, normalizeRule, suggestRule } from '../lib/destinati
 import { parseAuthenticatorInput } from '../lib/otpauth.js'
 import { defaultSettings, sanitizeSettings } from '../lib/settings.js'
 import { fillInPage } from './fill.js'
+import { t } from '../lib/i18n.js'
 
 const ALARM = 'tp-session'
 const LIST_TTL_MS = 60_000
@@ -51,7 +52,7 @@ async function saveSettings(patch) {
 }
 
 function api() {
-  if (!session) throw new ApiError(401, 'Entre no TeamPass primeiro.', 'no_session')
+  if (!session) throw new ApiError(401, t('errSignInFirst'), 'no_session')
   return new TeamPassApi(session.apiBase, { getToken: () => session?.jwt ?? null })
 }
 
@@ -100,14 +101,14 @@ function status(settings) {
 
 async function login({ login, password, apikey, token }) {
   const settings = await getSettings()
-  if (!settings.baseUrl) throw new Error('Configure o endereço do TeamPass nas opções.')
+  if (!settings.baseUrl) throw new Error(t('errConfigureServer'))
   const { apiBase, permissionPattern } = normalizeBaseUrl(settings.baseUrl)
   if (!(await chrome.permissions.contains({ origins: [permissionPattern] }))) {
-    throw new Error('Autorize o acesso ao endereço do TeamPass na página de opções.')
+    throw new Error(t('errAuthorizeHost'))
   }
   const client = new TeamPassApi(apiBase)
   const loginName = String(login ?? '').trim()
-  if (!loginName) throw new Error('Informe o login.')
+  if (!loginName) throw new Error(t('errLoginRequired'))
   const result = settings.authMode === 'token'
     ? await client.authorizeToken({ login: loginName, token: String(token ?? '').trim() })
     : await client.authorize({ login: loginName, password: String(password ?? ''), apikey: String(apikey ?? '').trim() })
@@ -189,7 +190,7 @@ async function getCode({ id }) {
 
 async function activeTab(tabId) {
   const tab = await chrome.tabs.get(Number(tabId))
-  if (!tab?.url) throw new Error('Não consegui ler a aba ativa. Abra o popup de novo na página de login.')
+  if (!tab?.url) throw new Error(t('errReadTab'))
   return tab
 }
 
@@ -197,7 +198,7 @@ async function fill({ tabId, itemId, kind, itemUrl, force }) {
   const tab = await activeTab(tabId)
   const check = canFillOn(tab.url, itemUrl)
   if (check.reason === 'not_https' || check.reason === 'invalid_tab') {
-    throw new Error('Por segurança, só preencho em páginas HTTPS.')
+    throw new Error(t('errHttpsOnly'))
   }
   if (!check.allowed && !force) return { ok: false, needsConfirmation: true, tabHost: hostFromUrl(tab.url) }
 
@@ -219,10 +220,10 @@ async function fill({ tabId, itemId, kind, itemUrl, force }) {
   const outcome = result?.result ?? { ok: false, reason: 'no_result' }
   if (!outcome.ok) {
     const reasons = {
-      no_field: 'Não encontrei o campo na página. Clique no campo e tente de novo, ou use Copiar.',
-      origin_changed: 'A página mudou antes de preencher. Tente de novo.'
+      no_field: t('errFillNoField'),
+      origin_changed: t('errFillOriginChanged')
     }
-    throw new Error(reasons[outcome.reason] ?? 'Não foi possível preencher.')
+    throw new Error(reasons[outcome.reason] ?? t('errFillFailed'))
   }
   return { ok: true }
 }
@@ -263,8 +264,8 @@ async function addAuthenticator(input) {
     result = await call((a) => a.setItemTotp(Number(input.existingItemId), otp))
   } else {
     const label = String(input.label ?? '').trim()
-    if (!label) throw new Error('Informe um nome para o item.')
-    if (!Number(input.folderId)) throw new Error('Escolha a pasta de destino.')
+    if (!label) throw new Error(t('errItemName'))
+    if (!Number(input.folderId)) throw new Error(t('errFolder'))
     result = await call((a) => a.createItem({
       label,
       folderId: Number(input.folderId),
@@ -320,7 +321,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   ;(async () => {
     await checkSession()
     if (NEEDS_SESSION.has(message.type)) {
-      if (!session) throw new ApiError(401, 'Sessão encerrada. Entre de novo.', 'no_session')
+      if (!session) throw new ApiError(401, t('errSessionEnded'), 'no_session')
       session.lastActivity = Date.now()
     }
     return handlers[message.type](message.payload ?? {})
@@ -328,7 +329,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     .then((data) => sendResponse({ ok: true, data }))
     .catch((err) => sendResponse({
       ok: false,
-      error: err instanceof Error ? err.message : 'Erro inesperado.',
+      error: err instanceof Error ? err.message : t('errUnexpected'),
       status: err instanceof ApiError ? err.status : 0,
       loggedOut: !session
     }))

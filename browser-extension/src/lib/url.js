@@ -1,5 +1,7 @@
 // Base URL of the TeamPass instance: HTTPS only, reduced to what the extension needs.
 
+import { t } from './i18n.js'
+
 /**
  * Normalizes the TeamPass address typed by the user.
  * Returns { base, origin, apiBase, permissionPattern } or throws an Error with a readable message.
@@ -7,15 +9,15 @@
  */
 export function normalizeBaseUrl(raw) {
   const text = String(raw ?? '').trim()
-  if (!text) throw new Error('Informe o endereço do TeamPass.')
+  if (!text) throw new Error(t('errUrlEmpty'))
   let url
   try {
     url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`)
   } catch {
-    throw new Error('Endereço do TeamPass inválido.')
+    throw new Error(t('errUrlInvalid'))
   }
-  if (url.protocol !== 'https:') throw new Error('O TeamPass precisa usar HTTPS.')
-  if (url.username || url.password) throw new Error('Não coloque usuário ou senha no endereço.')
+  if (url.protocol !== 'https:') throw new Error(t('errUrlHttps'))
+  if (url.username || url.password) throw new Error(t('errUrlCredentials'))
   url.search = ''
   url.hash = ''
   let path = url.pathname.replace(/\/+$/, '')

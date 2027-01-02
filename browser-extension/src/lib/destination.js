@@ -6,6 +6,7 @@
 // Order: site rule > exact e-mail > e-mail domain > default (ask).
 
 import { hostFromUrl } from './domain.js'
+import { t } from './i18n.js'
 
 export const PERSONAL = 'personal'
 
@@ -14,7 +15,7 @@ export function companyDestination(name) {
 }
 
 export function destinationLabel(destination) {
-  if (destination === PERSONAL) return 'Pessoal'
+  if (destination === PERSONAL) return t('groupPersonal')
   if (typeof destination === 'string' && destination.startsWith('company:')) return destination.slice(8)
   return ''
 }
@@ -37,18 +38,18 @@ function normalizeDomain(value) {
 export function normalizeRule(rule) {
   const type = String(rule?.type ?? '')
   const destination = String(rule?.destination ?? '')
-  if (!['site', 'email', 'domain'].includes(type)) throw new Error('Tipo de regra inválido.')
-  if (destination !== PERSONAL && !/^company:.+/.test(destination)) throw new Error('Destino inválido.')
+  if (!['site', 'email', 'domain'].includes(type)) throw new Error(t('errRuleType'))
+  if (destination !== PERSONAL && !/^company:.+/.test(destination)) throw new Error(t('errRuleDestination'))
   let match
   if (type === 'email') {
     match = normalizeEmail(rule.match)
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(match)) throw new Error('E-mail inválido na regra.')
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(match)) throw new Error(t('errRuleEmail'))
   } else if (type === 'domain') {
     match = normalizeDomain(rule.match)
-    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(match)) throw new Error('Domínio de e-mail inválido na regra.')
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(match)) throw new Error(t('errRuleDomain'))
   } else {
     match = hostFromUrl(rule.match)
-    if (!match) throw new Error('Site inválido na regra.')
+    if (!match) throw new Error(t('errRuleSite'))
   }
   return { type, match, destination }
 }

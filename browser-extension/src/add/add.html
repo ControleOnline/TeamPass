@@ -1,63 +1,60 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>TeamPass — adicionar autenticador</title>
+  <title data-i18n="addPageTitle"></title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../page.css">
   <style>
-    body { max-width: 640px; margin: 24px auto; padding: 0 16px; }
-    fieldset { border: 1px solid #d1d5db; border-radius: 6px; margin: 16px 0; padding: 12px 16px; }
-    legend { font-weight: 600; padding: 0 4px; }
-    .row { display: flex; gap: 8px; }
     .row label { flex: 1; }
     textarea { font-family: ui-monospace, monospace; }
   </style>
 </head>
 <body>
-  <h1>Adicionar autenticador</h1>
-  <p class="muted">A chave é enviada uma única vez ao TeamPass (HTTPS) e gravada no item. A extensão não guarda a chave: depois, só pede ao TeamPass o código atual.</p>
+  <h1 data-i18n="addHeading"></h1>
+  <p class="muted" data-i18n="addIntro"></p>
   <p id="message" class="message" hidden></p>
 
   <form id="form" autocomplete="off">
     <fieldset>
-      <legend>Chave</legend>
-      <label>Endereço otpauth:// (do QR code) ou chave secreta
-        <textarea id="secret" rows="3" spellcheck="false" required placeholder="otpauth://totp/Empresa:ana@example.com?secret=...&amp;issuer=Empresa  ou  JBSW Y3DP EHPK 3PXP"></textarea>
+      <legend data-i18n="addKeyLegend"></legend>
+      <label><span data-i18n="addSecretLabel"></span>
+        <textarea id="secret" rows="3" spellcheck="false" required data-i18n-placeholder="addSecretPlaceholder"></textarea>
       </label>
       <details id="advanced">
-        <summary>Ajustes (só para chave manual)</summary>
+        <summary data-i18n="addAdvanced"></summary>
         <div class="row">
-          <label>Algoritmo
+          <label><span data-i18n="addAlgorithm"></span>
             <select id="algorithm"><option value="sha1">SHA-1</option><option value="sha256">SHA-256</option><option value="sha512">SHA-512</option></select>
           </label>
-          <label>Dígitos <select id="digits"><option>6</option><option>8</option></select></label>
-          <label>Período (s) <input id="period" type="number" min="1" max="86400" value="30"></label>
+          <label><span data-i18n="addDigits"></span> <select id="digits"><option>6</option><option>8</option></select></label>
+          <label><span data-i18n="addPeriod"></span> <input id="period" type="number" min="1" max="86400" value="30"></label>
         </div>
       </details>
       <p id="parsed" class="muted"></p>
     </fieldset>
 
     <fieldset>
-      <legend>Item no TeamPass</legend>
-      <label><input type="radio" name="target" value="new" checked> Criar item novo</label>
-      <label><input type="radio" name="target" value="existing" id="target-existing" disabled> Adicionar a um item existente deste site</label>
+      <legend data-i18n="addItemLegend"></legend>
+      <label><input type="radio" name="target" value="new" checked> <span data-i18n="addTargetNew"></span></label>
+      <label><input type="radio" name="target" value="existing" id="target-existing" disabled> <span data-i18n="addTargetExisting"></span></label>
       <div id="existing-fields" hidden>
-        <label>Item <select id="existing-item"></select></label>
+        <label><span data-i18n="fieldItem"></span> <select id="existing-item"></select></label>
       </div>
       <div id="new-fields">
-        <label>Nome do item <input id="label" required></label>
-        <label>Login / conta <input id="login"></label>
-        <label>Site <input id="site" placeholder="https://example.com"></label>
-        <label>Senha da conta (opcional) <input id="password" type="password" autocomplete="new-password"></label>
+        <label><span data-i18n="addItemName"></span> <input id="label" required></label>
+        <label><span data-i18n="addAccount"></span> <input id="login"></label>
+        <label><span data-i18n="fieldSite"></span> <input id="site" placeholder="https://example.com"></label>
+        <label><span data-i18n="addAccountPassword"></span> <input id="password" type="password" autocomplete="new-password"></label>
         <div class="row">
-          <label>Destino <select id="group"></select></label>
-          <label>Pasta <select id="folder"></select></label>
+          <label><span data-i18n="fieldDestination"></span> <select id="group"></select></label>
+          <label><span data-i18n="fieldFolder"></span> <select id="folder"></select></label>
         </div>
         <p id="rule-info" class="muted"></p>
         <label id="save-rule-label" hidden><input type="checkbox" id="save-rule"> <span id="save-rule-text"></span></label>
       </div>
     </fieldset>
-    <button type="submit" class="primary">Salvar no TeamPass</button>
+    <button type="submit" class="primary" data-i18n="addSave"></button>
   </form>
   <script type="module" src="add.js"></script>
 </body>

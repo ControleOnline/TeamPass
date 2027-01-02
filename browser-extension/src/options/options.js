@@ -2,6 +2,7 @@
 // idle timeout, company names and destination rules. Nothing secret is stored.
 
 import { el, send, showMessage } from '../lib/ui.js'
+import { t, localizePage } from '../lib/i18n.js'
 import { normalizeBaseUrl } from '../lib/url.js'
 import { defaultSettings, sanitizeSettings } from '../lib/settings.js'
 import { sharedRoots } from '../lib/folders.js'
@@ -37,21 +38,21 @@ function companyNames() {
 function renderDestinations() {
   const select = $('rule-destination')
   select.replaceChildren(
-    el('option', { value: PERSONAL, text: 'Pessoal' }),
-    ...companyNames().map((n) => el('option', { value: companyDestination(n), text: `Empresa: ${n}` })),
-    el('option', { value: '__new', text: 'Outra empresa…' })
+    el('option', { value: PERSONAL, text: destinationLabel(PERSONAL) }),
+    ...companyNames().map((n) => el('option', { value: companyDestination(n), text: t('companyPrefix', n) })),
+    el('option', { value: '__new', text: t('optionsOtherCompany') })
   )
 }
 
 function renderRules() {
   const body = $('rules').querySelector('tbody')
-  const labels = { email: 'E-mail exato', domain: 'Domínio do e-mail', site: 'Site' }
+  const labels = { email: t('ruleEmail'), domain: t('ruleDomain'), site: t('ruleSite') }
   body.replaceChildren(...settings.rules.map((rule, index) => el('tr', {},
     el('td', { text: labels[rule.type] ?? rule.type }),
     el('td', { text: rule.match }),
     el('td', { text: destinationLabel(rule.destination) }),
     el('td', {}, el('button', {
-      text: 'Remover',
+      text: t('actionRemove'),
       onclick: async () => {
         await save({ rules: settings.rules.filter((_, i) => i !== index) })
         renderRules()
@@ -71,7 +72,7 @@ $('server-form').addEventListener('submit', async (event) => {
   const previous = settings.baseUrl ? (() => { try { return normalizeBaseUrl(settings.baseUrl) } catch { return null } })() : null
   // Must run in the click handler: Chrome only shows the prompt on a user gesture.
   const granted = await chrome.permissions.request({ origins: [normalized.permissionPattern] })
-  if (!granted) return showMessage(message, 'Sem a permissão a extensão não consegue falar com o TeamPass.', 'error')
+  if (!granted) return showMessage(message, t('optionsNoPermission'), 'error')
   if (previous && previous.permissionPattern !== normalized.permissionPattern) {
     await chrome.permissions.remove({ origins: [previous.permissionPattern] }).catch(() => {})
     await send('logout').catch(() => {})
@@ -79,7 +80,7 @@ $('server-form').addEventListener('submit', async (event) => {
   await save({ baseUrl: normalized.base, authMode: $('auth-mode').value, idleMinutes: $('idle-minutes').value })
   $('base-url').value = settings.baseUrl
   $('idle-minutes').value = settings.idleMinutes
-  showMessage(message, 'Salvo. Agora entre pelo ícone da extensão.', 'ok')
+  showMessage(message, t('optionsSaved'), 'ok')
 })
 
 $('load-folders').addEventListener('click', async () => {
@@ -93,10 +94,10 @@ $('load-folders').addEventListener('click', async () => {
     )))
     $('companies').hidden = roots.length === 0
     $('save-companies').hidden = roots.length === 0
-    if (!roots.length) showMessage(message, 'Nenhuma pasta compartilhada acessível.', 'info')
+    if (!roots.length) showMessage(message, t('optionsNoSharedFolders'), 'info')
     renderDestinations()
   } catch (err) {
-    showMessage(message, err.loggedOut ? 'Entre pelo ícone da extensão primeiro.' : err.message, 'error')
+    showMessage(message, err.loggedOut ? t('optionsSignInFirst') : err.message, 'error')
   }
 })
 
@@ -107,13 +108,13 @@ $('save-companies').addEventListener('click', async () => {
   }
   await save({ companies })
   renderDestinations()
-  showMessage(message, 'Empresas salvas.', 'ok')
+  showMessage(message, t('optionsCompaniesSaved'), 'ok')
 })
 
 $('add-rule').addEventListener('click', async () => {
   let destination = $('rule-destination').value
   if (destination === '__new') {
-    const name = prompt('Nome da empresa')
+    const name = prompt(t('optionsCompanyNamePrompt'))
     if (!name || !name.trim()) return
     destination = companyDestination(name)
   }
@@ -129,4 +130,5 @@ $('add-rule').addEventListener('click', async () => {
   }
 })
 
+localizePage()
 load()
