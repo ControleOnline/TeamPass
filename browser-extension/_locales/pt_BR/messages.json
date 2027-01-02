@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "TeamPass Authenticator",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Códigos TOTP e senhas do seu próprio TeamPass, preenchidos só quando você clica.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "TeamPass",
+    "description": "Toolbar button tooltip"
+  },
+  "fieldLogin": {
+    "message": "Login"
+  },
+  "fieldPassword": {
+    "message": "Senha"
+  },
+  "fieldApiKey": {
+    "message": "Chave de API"
+  },
+  "fieldSsoToken": {
+    "message": "Token pessoal (SSO)"
+  },
+  "fieldSite": {
+    "message": "Site"
+  },
+  "fieldDestination": {
+    "message": "Destino"
+  },
+  "fieldFolder": {
+    "message": "Pasta"
+  },
+  "fieldType": {
+    "message": "Tipo"
+  },
+  "fieldValue": {
+    "message": "Valor"
+  },
+  "fieldItem": {
+    "message": "Item"
+  },
+  "actionSave": {
+    "message": "Salvar"
+  },
+  "actionAdd": {
+    "message": "Adicionar"
+  },
+  "actionRemove": {
+    "message": "Remover"
+  },
+  "actionCancel": {
+    "message": "Cancelar"
+  },
+  "actionFill": {
+    "message": "Preencher"
+  },
+  "groupPersonal": {
+    "message": "Pessoal",
+    "description": "Personal folders group / destination"
+  },
+  "groupAll": {
+    "message": "Todas",
+    "description": "All folders group"
+  },
+  "folderFallback": {
+    "message": "Pasta $S1$",
+    "description": "$1 = folder id",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "companyPrefix": {
+    "message": "Empresa: $S1$",
+    "description": "$1 = company name",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleEmail": {
+    "message": "E-mail exato"
+  },
+  "ruleDomain": {
+    "message": "Domínio do e-mail"
+  },
+  "ruleSite": {
+    "message": "Site"
+  },
+  "popupGroupTitle": {
+    "message": "Empresa / pasta"
+  },
+  "popupRefresh": {
+    "message": "Atualizar"
+  },
+  "popupOptions": {
+    "message": "Opções"
+  },
+  "popupSetupText": {
+    "message": "Configure o endereço do seu TeamPass nas opções da extensão."
+  },
+  "popupOpenOptions": {
+    "message": "Abrir opções"
+  },
+  "popupSignIn": {
+    "message": "Entrar"
+  },
+  "popupSearch": {
+    "message": "Buscar por nome, login ou site"
+  },
+  "popupOnThisSite": {
+    "message": "Neste site"
+  },
+  "popupAuthenticators": {
+    "message": "Autenticadores"
+  },
+  "popupOtpFallback": {
+    "message": "Este TeamPass não tem a lista completa (item/otpItems): mostrando só os do site aberto."
+  },
+  "popupOtpEmpty": {
+    "message": "Nenhum autenticador encontrado."
+  },
+  "popupAdd": {
+    "message": "+ Adicionar autenticador"
+  },
+  "popupLogout": {
+    "message": "Sair"
+  },
+  "popupFillLogin": {
+    "message": "Preencher login"
+  },
+  "popupFill2fa": {
+    "message": "Preencher 2FA"
+  },
+  "popupCopy": {
+    "message": "Copiar"
+  },
+  "popupRevealCode": {
+    "message": "Clique para mostrar o código"
+  },
+  "popupSecondsLeft": {
+    "message": "$S1$ s",
+    "description": "$1 = seconds until the code changes",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupCodeCopied": {
+    "message": "Código de $S1$ copiado.",
+    "description": "$1 = item name",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupCopyFailed": {
+    "message": "Não foi possível copiar."
+  },
+  "popupOpenLoginTab": {
+    "message": "Abra a página de login numa aba e tente de novo."
+  },
+  "popupOtherSite": {
+    "message": "outro site"
+  },
+  "popupConfirmFill": {
+    "message": "Este item é de $S1$, mas a aba está em $S2$. Preencher mesmo assim?",
+    "description": "$1 = item site, $2 = tab host",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addPageTitle": {
+    "message": "TeamPass — adicionar autenticador"
+  },
+  "addHeading": {
+    "message": "Adicionar autenticador"
+  },
+  "addIntro": {
+    "message": "A chave é enviada uma única vez ao TeamPass (HTTPS) e gravada no item. A extensão não guarda a chave: depois, só pede ao TeamPass o código atual."
+  },
+  "addKeyLegend": {
+    "message": "Chave"
+  },
+  "addSecretLabel": {
+    "message": "Endereço otpauth:// (do QR code) ou chave secreta"
+  },
+  "addSecretPlaceholder": {
+    "message": "otpauth://totp/Empresa:ana@example.com?secret=...&issuer=Empresa  ou  JBSW Y3DP EHPK 3PXP"
+  },
+  "addAdvanced": {
+    "message": "Ajustes (só para chave manual)"
+  },
+  "addAlgorithm": {
+    "message": "Algoritmo"
+  },
+  "addDigits": {
+    "message": "Dígitos"
+  },
+  "addPeriod": {
+    "message": "Período (s)"
+  },
+  "addItemLegend": {
+    "message": "Item no TeamPass"
+  },
+  "addTargetNew": {
+    "message": "Criar item novo"
+  },
+  "addTargetExisting": {
+    "message": "Adicionar a um item existente deste site"
+  },
+  "addItemName": {
+    "message": "Nome do item"
+  },
+  "addAccount": {
+    "message": "Login / conta"
+  },
+  "addAccountPassword": {
+    "message": "Senha da conta (opcional)"
+  },
+  "addSave": {
+    "message": "Salvar no TeamPass"
+  },
+  "addParsedUri": {
+    "message": "TOTP $S1$, $S2$ dígitos, $S3$ s",
+    "description": "$1 = algorithm, $2 = digits, $3 = period",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      },
+      "s3": {
+        "content": "$3"
+      }
+    }
+  },
+  "addParsedManual": {
+    "message": "Chave manual: TOTP $S1$, $S2$ dígitos, $S3$ s",
+    "description": "$1 = algorithm, $2 = digits, $3 = period",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      },
+      "s3": {
+        "content": "$3"
+      }
+    }
+  },
+  "addNoFolder": {
+    "message": "Sem pasta onde você possa criar itens"
+  },
+  "addRememberEmail": {
+    "message": "Lembrar: o e-mail $S1$ vai para $S2$",
+    "description": "$1 = e-mail, $2 = destination",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addRememberSite": {
+    "message": "Lembrar: o site $S1$ vai para $S2$",
+    "description": "$1 = site, $2 = destination",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addSignInFirst": {
+    "message": "Entre no TeamPass pelo ícone da extensão e recarregue esta página."
+  },
+  "addAskDestination": {
+    "message": "Empresa ou pessoal? Escolha"
+  },
+  "addRuleMatched": {
+    "message": "Destino pela regra: $S1$ → $S2$",
+    "description": "$1 = rule match, $2 = destination",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addNoRule": {
+    "message": "Nenhuma regra de destino para este login/site."
+  },
+  "addChooseDestination": {
+    "message": "Escolha o destino: empresa ou pessoal."
+  },
+  "addSaved": {
+    "message": "Autenticador salvo no TeamPass. Ele já aparece no popup."
+  },
+  "optionsPageTitle": {
+    "message": "TeamPass — opções"
+  },
+  "optionsServer": {
+    "message": "Servidor"
+  },
+  "optionsBaseUrl": {
+    "message": "Endereço do TeamPass (HTTPS)"
+  },
+  "optionsAuthMode": {
+    "message": "Forma de entrar"
+  },
+  "optionsAuthApikey": {
+    "message": "Login + senha + chave de API do TeamPass"
+  },
+  "optionsAuthToken": {
+    "message": "Login + token pessoal (usuário SSO / OAuth2)"
+  },
+  "optionsIdle": {
+    "message": "Encerrar a sessão depois de quantos minutos sem uso"
+  },
+  "optionsServerHint": {
+    "message": "A extensão só ganha acesso a este endereço (o Chrome pede a sua confirmação). Nenhuma senha, chave ou código fica guardado: só o endereço, o seu login e as preferências abaixo."
+  },
+  "optionsCompanies": {
+    "message": "Empresas (seletor no topo do popup)"
+  },
+  "optionsCompaniesHint": {
+    "message": "Dê o nome da empresa a cada pasta raiz compartilhada. Pastas com o mesmo nome formam uma empresa. Sem nome, a pasta vira uma empresa com o próprio título. Precisa estar logado."
+  },
+  "optionsLoadFolders": {
+    "message": "Carregar pastas do TeamPass"
+  },
+  "optionsRootFolder": {
+    "message": "Pasta raiz"
+  },
+  "optionsCompany": {
+    "message": "Empresa"
+  },
+  "optionsSaveCompanies": {
+    "message": "Salvar empresas"
+  },
+  "optionsRules": {
+    "message": "Regras de destino (onde salvar senhas e autenticadores)"
+  },
+  "optionsRulesHint": {
+    "message": "Ordem: regra do site > e-mail exato > domínio do e-mail > perguntar. Ex.: ana@gmail.com → Pessoal; domínio example.com → Empresa: Example."
+  },
+  "optionsRuleMatchPlaceholder": {
+    "message": "ana@example.com, example.com ou painel.site.com.br"
+  },
+  "optionsOtherCompany": {
+    "message": "Outra empresa…"
+  },
+  "optionsNoPermission": {
+    "message": "Sem a permissão a extensão não consegue falar com o TeamPass."
+  },
+  "optionsSaved": {
+    "message": "Salvo. Agora entre pelo ícone da extensão."
+  },
+  "optionsNoSharedFolders": {
+    "message": "Nenhuma pasta compartilhada acessível."
+  },
+  "optionsSignInFirst": {
+    "message": "Entre pelo ícone da extensão primeiro."
+  },
+  "optionsCompaniesSaved": {
+    "message": "Empresas salvas."
+  },
+  "optionsCompanyNamePrompt": {
+    "message": "Nome da empresa"
+  },
+  "errNoResponse": {
+    "message": "Sem resposta da extensão."
+  },
+  "errUnexpected": {
+    "message": "Erro inesperado."
+  },
+  "apiErrNetwork": {
+    "message": "Não foi possível falar com o TeamPass (rede ou certificado)."
+  },
+  "apiErr400": {
+    "message": "Pedido recusado pelo TeamPass."
+  },
+  "apiErr401": {
+    "message": "Sessão inválida ou credenciais recusadas."
+  },
+  "apiErr403": {
+    "message": "Sem permissão para isto no TeamPass."
+  },
+  "apiErr404": {
+    "message": "Não encontrado no TeamPass."
+  },
+  "apiErr409": {
+    "message": "Conflito: o item mudou no TeamPass."
+  },
+  "apiErr422": {
+    "message": "Dados recusados pelo TeamPass."
+  },
+  "apiErr429": {
+    "message": "Muitos pedidos; tente de novo em instantes."
+  },
+  "apiErr503": {
+    "message": "A API do TeamPass está desativada."
+  },
+  "apiErrStatus": {
+    "message": "Erro $S1$ do TeamPass.",
+    "description": "$1 = HTTP status",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRuleType": {
+    "message": "Tipo de regra inválido."
+  },
+  "errRuleDestination": {
+    "message": "Destino inválido."
+  },
+  "errRuleEmail": {
+    "message": "E-mail inválido na regra."
+  },
+  "errRuleDomain": {
+    "message": "Domínio de e-mail inválido na regra."
+  },
+  "errRuleSite": {
+    "message": "Site inválido na regra."
+  },
+  "errSecretEmpty": {
+    "message": "A chave secreta está vazia."
+  },
+  "errSecretBase32": {
+    "message": "A chave secreta deve conter só letras A–Z e números 2–7 (Base32)."
+  },
+  "errSecretLength": {
+    "message": "A chave secreta tem um tamanho Base32 inválido."
+  },
+  "errSecretShort": {
+    "message": "A chave secreta é curta demais."
+  },
+  "errNotOtpauth": {
+    "message": "Não é um endereço otpauth:// válido."
+  },
+  "errOnlyTotp": {
+    "message": "Só códigos TOTP (baseados em tempo) são aceitos."
+  },
+  "errAlgorithmList": {
+    "message": "Algoritmo TOTP não suportado (use SHA1, SHA256 ou SHA512)."
+  },
+  "errAlgorithm": {
+    "message": "Algoritmo TOTP não suportado."
+  },
+  "errDigits": {
+    "message": "O código TOTP deve ter 6 ou 8 dígitos."
+  },
+  "errPeriod": {
+    "message": "Período TOTP inválido."
+  },
+  "errUrlEmpty": {
+    "message": "Informe o endereço do TeamPass."
+  },
+  "errUrlInvalid": {
+    "message": "Endereço do TeamPass inválido."
+  },
+  "errUrlHttps": {
+    "message": "O TeamPass precisa usar HTTPS."
+  },
+  "errUrlCredentials": {
+    "message": "Não coloque usuário ou senha no endereço."
+  },
+  "errSignInFirst": {
+    "message": "Entre no TeamPass primeiro."
+  },
+  "errSessionEnded": {
+    "message": "Sessão encerrada. Entre de novo."
+  },
+  "errConfigureServer": {
+    "message": "Configure o endereço do TeamPass nas opções."
+  },
+  "errAuthorizeHost": {
+    "message": "Autorize o acesso ao endereço do TeamPass na página de opções."
+  },
+  "errLoginRequired": {
+    "message": "Informe o login."
+  },
+  "errReadTab": {
+    "message": "Não consegui ler a aba ativa. Abra o popup de novo na página de login."
+  },
+  "errHttpsOnly": {
+    "message": "Por segurança, só preencho em páginas HTTPS."
+  },
+  "errFillNoField": {
+    "message": "Não encontrei o campo na página. Clique no campo e tente de novo, ou use Copiar."
+  },
+  "errFillOriginChanged": {
+    "message": "A página mudou antes de preencher. Tente de novo."
+  },
+  "errFillFailed": {
+    "message": "Não foi possível preencher."
+  },
+  "errItemName": {
+    "message": "Informe um nome para o item."
+  },
+  "errFolder": {
+    "message": "Escolha a pasta de destino."
+  }
+}

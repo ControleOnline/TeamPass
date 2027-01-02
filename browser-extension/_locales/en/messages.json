@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "TeamPass Authenticator",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "TOTP codes and passwords from your own TeamPass, filled only when you click.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "TeamPass",
+    "description": "Toolbar button tooltip"
+  },
+  "fieldLogin": {
+    "message": "Login"
+  },
+  "fieldPassword": {
+    "message": "Password"
+  },
+  "fieldApiKey": {
+    "message": "API key"
+  },
+  "fieldSsoToken": {
+    "message": "Personal token (SSO)"
+  },
+  "fieldSite": {
+    "message": "Site"
+  },
+  "fieldDestination": {
+    "message": "Destination"
+  },
+  "fieldFolder": {
+    "message": "Folder"
+  },
+  "fieldType": {
+    "message": "Type"
+  },
+  "fieldValue": {
+    "message": "Value"
+  },
+  "fieldItem": {
+    "message": "Item"
+  },
+  "actionSave": {
+    "message": "Save"
+  },
+  "actionAdd": {
+    "message": "Add"
+  },
+  "actionRemove": {
+    "message": "Remove"
+  },
+  "actionCancel": {
+    "message": "Cancel"
+  },
+  "actionFill": {
+    "message": "Fill"
+  },
+  "groupPersonal": {
+    "message": "Personal",
+    "description": "Personal folders group / destination"
+  },
+  "groupAll": {
+    "message": "All",
+    "description": "All folders group"
+  },
+  "folderFallback": {
+    "message": "Folder $S1$",
+    "description": "$1 = folder id",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "companyPrefix": {
+    "message": "Company: $S1$",
+    "description": "$1 = company name",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleEmail": {
+    "message": "Exact e-mail"
+  },
+  "ruleDomain": {
+    "message": "E-mail domain"
+  },
+  "ruleSite": {
+    "message": "Site"
+  },
+  "popupGroupTitle": {
+    "message": "Company / folder"
+  },
+  "popupRefresh": {
+    "message": "Refresh"
+  },
+  "popupOptions": {
+    "message": "Options"
+  },
+  "popupSetupText": {
+    "message": "Set your TeamPass address in the extension options."
+  },
+  "popupOpenOptions": {
+    "message": "Open options"
+  },
+  "popupSignIn": {
+    "message": "Sign in"
+  },
+  "popupSearch": {
+    "message": "Search by name, login or site"
+  },
+  "popupOnThisSite": {
+    "message": "On this site"
+  },
+  "popupAuthenticators": {
+    "message": "Authenticators"
+  },
+  "popupOtpFallback": {
+    "message": "This TeamPass has no full list (item/otpItems): showing only the ones for the open site."
+  },
+  "popupOtpEmpty": {
+    "message": "No authenticator found."
+  },
+  "popupAdd": {
+    "message": "+ Add authenticator"
+  },
+  "popupLogout": {
+    "message": "Sign out"
+  },
+  "popupFillLogin": {
+    "message": "Fill login"
+  },
+  "popupFill2fa": {
+    "message": "Fill 2FA"
+  },
+  "popupCopy": {
+    "message": "Copy"
+  },
+  "popupRevealCode": {
+    "message": "Click to show the code"
+  },
+  "popupSecondsLeft": {
+    "message": "$S1$ s",
+    "description": "$1 = seconds until the code changes",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupCodeCopied": {
+    "message": "Code for $S1$ copied.",
+    "description": "$1 = item name",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupCopyFailed": {
+    "message": "Could not copy."
+  },
+  "popupOpenLoginTab": {
+    "message": "Open the login page in a tab and try again."
+  },
+  "popupOtherSite": {
+    "message": "another site"
+  },
+  "popupConfirmFill": {
+    "message": "This item belongs to $S1$, but the tab is on $S2$. Fill anyway?",
+    "description": "$1 = item site, $2 = tab host",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addPageTitle": {
+    "message": "TeamPass — add authenticator"
+  },
+  "addHeading": {
+    "message": "Add authenticator"
+  },
+  "addIntro": {
+    "message": "The key is sent to TeamPass once (HTTPS) and saved in the item. The extension does not keep the key: afterwards it only asks TeamPass for the current code."
+  },
+  "addKeyLegend": {
+    "message": "Key"
+  },
+  "addSecretLabel": {
+    "message": "otpauth:// address (from the QR code) or secret key"
+  },
+  "addSecretPlaceholder": {
+    "message": "otpauth://totp/Company:ana@example.com?secret=...&issuer=Company  or  JBSW Y3DP EHPK 3PXP"
+  },
+  "addAdvanced": {
+    "message": "Settings (manual key only)"
+  },
+  "addAlgorithm": {
+    "message": "Algorithm"
+  },
+  "addDigits": {
+    "message": "Digits"
+  },
+  "addPeriod": {
+    "message": "Period (s)"
+  },
+  "addItemLegend": {
+    "message": "TeamPass item"
+  },
+  "addTargetNew": {
+    "message": "Create a new item"
+  },
+  "addTargetExisting": {
+    "message": "Add to an existing item for this site"
+  },
+  "addItemName": {
+    "message": "Item name"
+  },
+  "addAccount": {
+    "message": "Login / account"
+  },
+  "addAccountPassword": {
+    "message": "Account password (optional)"
+  },
+  "addSave": {
+    "message": "Save to TeamPass"
+  },
+  "addParsedUri": {
+    "message": "TOTP $S1$, $S2$ digits, $S3$ s",
+    "description": "$1 = algorithm, $2 = digits, $3 = period",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      },
+      "s3": {
+        "content": "$3"
+      }
+    }
+  },
+  "addParsedManual": {
+    "message": "Manual key: TOTP $S1$, $S2$ digits, $S3$ s",
+    "description": "$1 = algorithm, $2 = digits, $3 = period",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      },
+      "s3": {
+        "content": "$3"
+      }
+    }
+  },
+  "addNoFolder": {
+    "message": "No folder where you can create items"
+  },
+  "addRememberEmail": {
+    "message": "Remember: the e-mail $S1$ goes to $S2$",
+    "description": "$1 = e-mail, $2 = destination",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addRememberSite": {
+    "message": "Remember: the site $S1$ goes to $S2$",
+    "description": "$1 = site, $2 = destination",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addSignInFirst": {
+    "message": "Sign in to TeamPass from the extension icon and reload this page."
+  },
+  "addAskDestination": {
+    "message": "Company or personal? Choose"
+  },
+  "addRuleMatched": {
+    "message": "Destination by rule: $S1$ → $S2$",
+    "description": "$1 = rule match, $2 = destination",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      },
+      "s2": {
+        "content": "$2"
+      }
+    }
+  },
+  "addNoRule": {
+    "message": "No destination rule for this login/site."
+  },
+  "addChooseDestination": {
+    "message": "Choose the destination: company or personal."
+  },
+  "addSaved": {
+    "message": "Authenticator saved to TeamPass. It already shows in the popup."
+  },
+  "optionsPageTitle": {
+    "message": "TeamPass — options"
+  },
+  "optionsServer": {
+    "message": "Server"
+  },
+  "optionsBaseUrl": {
+    "message": "TeamPass address (HTTPS)"
+  },
+  "optionsAuthMode": {
+    "message": "Sign-in method"
+  },
+  "optionsAuthApikey": {
+    "message": "Login + password + TeamPass API key"
+  },
+  "optionsAuthToken": {
+    "message": "Login + personal token (SSO / OAuth2 user)"
+  },
+  "optionsIdle": {
+    "message": "End the session after this many idle minutes"
+  },
+  "optionsServerHint": {
+    "message": "The extension only gets access to this address (Chrome asks for your confirmation). No password, key or code is stored: only the address, your login and the preferences below."
+  },
+  "optionsCompanies": {
+    "message": "Companies (selector at the top of the popup)"
+  },
+  "optionsCompaniesHint": {
+    "message": "Give each shared root folder its company name. Folders with the same name form one company. Without a name, the folder becomes a company with its own title. You must be signed in."
+  },
+  "optionsLoadFolders": {
+    "message": "Load folders from TeamPass"
+  },
+  "optionsRootFolder": {
+    "message": "Root folder"
+  },
+  "optionsCompany": {
+    "message": "Company"
+  },
+  "optionsSaveCompanies": {
+    "message": "Save companies"
+  },
+  "optionsRules": {
+    "message": "Destination rules (where passwords and authenticators are saved)"
+  },
+  "optionsRulesHint": {
+    "message": "Order: site rule > exact e-mail > e-mail domain > ask. E.g. ana@gmail.com → Personal; domain example.com → Company: Example."
+  },
+  "optionsRuleMatchPlaceholder": {
+    "message": "ana@example.com, example.com or panel.example.com"
+  },
+  "optionsOtherCompany": {
+    "message": "Another company…"
+  },
+  "optionsNoPermission": {
+    "message": "Without the permission the extension cannot talk to TeamPass."
+  },
+  "optionsSaved": {
+    "message": "Saved. Now sign in from the extension icon."
+  },
+  "optionsNoSharedFolders": {
+    "message": "No accessible shared folder."
+  },
+  "optionsSignInFirst": {
+    "message": "Sign in from the extension icon first."
+  },
+  "optionsCompaniesSaved": {
+    "message": "Companies saved."
+  },
+  "optionsCompanyNamePrompt": {
+    "message": "Company name"
+  },
+  "errNoResponse": {
+    "message": "No response from the extension."
+  },
+  "errUnexpected": {
+    "message": "Unexpected error."
+  },
+  "apiErrNetwork": {
+    "message": "Could not reach TeamPass (network or certificate)."
+  },
+  "apiErr400": {
+    "message": "Request refused by TeamPass."
+  },
+  "apiErr401": {
+    "message": "Invalid session or credentials refused."
+  },
+  "apiErr403": {
+    "message": "No permission for this in TeamPass."
+  },
+  "apiErr404": {
+    "message": "Not found in TeamPass."
+  },
+  "apiErr409": {
+    "message": "Conflict: the item changed in TeamPass."
+  },
+  "apiErr422": {
+    "message": "Data refused by TeamPass."
+  },
+  "apiErr429": {
+    "message": "Too many requests; try again shortly."
+  },
+  "apiErr503": {
+    "message": "The TeamPass API is disabled."
+  },
+  "apiErrStatus": {
+    "message": "TeamPass error $S1$.",
+    "description": "$1 = HTTP status",
+    "placeholders": {
+      "s1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRuleType": {
+    "message": "Invalid rule type."
+  },
+  "errRuleDestination": {
+    "message": "Invalid destination."
+  },
+  "errRuleEmail": {
+    "message": "Invalid e-mail in the rule."
+  },
+  "errRuleDomain": {
+    "message": "Invalid e-mail domain in the rule."
+  },
+  "errRuleSite": {
+    "message": "Invalid site in the rule."
+  },
+  "errSecretEmpty": {
+    "message": "The secret key is empty."
+  },
+  "errSecretBase32": {
+    "message": "The secret key must contain only letters A–Z and digits 2–7 (Base32)."
+  },
+  "errSecretLength": {
+    "message": "The secret key has an invalid Base32 length."
+  },
+  "errSecretShort": {
+    "message": "The secret key is too short."
+  },
+  "errNotOtpauth": {
+    "message": "Not a valid otpauth:// address."
+  },
+  "errOnlyTotp": {
+    "message": "Only TOTP (time-based) codes are accepted."
+  },
+  "errAlgorithmList": {
+    "message": "Unsupported TOTP algorithm (use SHA1, SHA256 or SHA512)."
+  },
+  "errAlgorithm": {
+    "message": "Unsupported TOTP algorithm."
+  },
+  "errDigits": {
+    "message": "The TOTP code must have 6 or 8 digits."
+  },
+  "errPeriod": {
+    "message": "Invalid TOTP period."
+  },
+  "errUrlEmpty": {
+    "message": "Enter the TeamPass address."
+  },
+  "errUrlInvalid": {
+    "message": "Invalid TeamPass address."
+  },
+  "errUrlHttps": {
+    "message": "TeamPass must use HTTPS."
+  },
+  "errUrlCredentials": {
+    "message": "Do not put a user or password in the address."
+  },
+  "errSignInFirst": {
+    "message": "Sign in to TeamPass first."
+  },
+  "errSessionEnded": {
+    "message": "Session ended. Sign in again."
+  },
+  "errConfigureServer": {
+    "message": "Set the TeamPass address in the options."
+  },
+  "errAuthorizeHost": {
+    "message": "Allow access to the TeamPass address on the options page."
+  },
+  "errLoginRequired": {
+    "message": "Enter the login."
+  },
+  "errReadTab": {
+    "message": "Could not read the active tab. Open the popup again on the login page."
+  },
+  "errHttpsOnly": {
+    "message": "For security, filling only works on HTTPS pages."
+  },
+  "errFillNoField": {
+    "message": "Could not find the field on the page. Click the field and try again, or use Copy."
+  },
+  "errFillOriginChanged": {
+    "message": "The page changed before filling. Try again."
+  },
+  "errFillFailed": {
+    "message": "Could not fill."
+  },
+  "errItemName": {
+    "message": "Enter a name for the item."
+  },
+  "errFolder": {
+    "message": "Choose the destination folder."
+  }
+}

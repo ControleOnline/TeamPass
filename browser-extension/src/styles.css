@@ -1,13 +1,49 @@
-:root { color-scheme: light dark; --accent: #2563eb; --muted: #6b7280; --danger: #b91c1c; --ok: #15803d; }
+/* Theme tokens: every color used by the extension pages lives here, with a light and a dark value. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --on-accent: #ffffff;
+  --muted: #6b7280;
+  --danger: #b91c1c;
+  --ok: #15803d;
+  --control-border: #9ca3af;
+  --border: #d1d5db;
+  --divider: #e5e7eb;
+  --divider-soft: #f3f4f6;
+  --info-bg: #eff6ff;
+  --info-fg: #1e3a8a;
+  --danger-bg: #fef2f2;
+  --ok-bg: #f0fdf4;
+  --match-bg: rgba(37, 99, 235, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #3b82f6;
+    --on-accent: #ffffff;
+    --muted: #9ca3af;
+    --danger: #f87171;
+    --ok: #4ade80;
+    --control-border: #6b7280;
+    --border: #4b5563;
+    --divider: #374151;
+    --divider-soft: #1f2937;
+    --info-bg: #172554;
+    --info-fg: #bfdbfe;
+    --danger-bg: #450a0a;
+    --ok-bg: #052e16;
+    --match-bg: rgba(59, 130, 246, .15);
+  }
+}
 * { box-sizing: border-box; }
 body { font: 13px/1.4 system-ui, sans-serif; margin: 0; }
 button, input, select, textarea { font: inherit; }
-button { cursor: pointer; padding: 4px 8px; border: 1px solid #9ca3af; border-radius: 4px; background: transparent; color: inherit; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button { cursor: pointer; padding: 4px 8px; border: 1px solid var(--control-border); border-radius: 4px; background: transparent; color: inherit; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button:disabled { opacity: .5; cursor: default; }
 label { display: block; margin: 6px 0; }
 label input, label select, label textarea { display: block; width: 100%; margin-top: 2px; padding: 4px 6px; }
+label input[type="radio"], label input[type="checkbox"] { display: inline; width: auto; }
 .muted { color: var(--muted); }
-.message { margin: 6px 10px; padding: 6px 8px; border-radius: 4px; background: #eff6ff; color: #1e3a8a; }
-.message.error { background: #fef2f2; color: var(--danger); }
-.message.ok { background: #f0fdf4; color: var(--ok); }
+.message { margin: 6px 10px; padding: 6px 8px; border-radius: 4px; background: var(--info-bg); color: var(--info-fg); }
+.message.error { background: var(--danger-bg); color: var(--danger); }
+.message.ok { background: var(--ok-bg); color: var(--ok); }

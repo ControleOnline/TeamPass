@@ -2,6 +2,7 @@
 // Codes are displayed here but fetched and cached by the service worker only.
 
 import { el, send, showMessage } from '../lib/ui.js'
+import { t, localizePage } from '../lib/i18n.js'
 import { deserializeGroups, filterByGroup } from '../lib/folders.js'
 import { searchItems } from '../lib/search.js'
 
@@ -122,8 +123,8 @@ function renderSiteItem(item) {
     el('span', { class: 'name', text: item.label, title: item.label }),
     el('span', { class: 'sub', text: subtitle(item), title: subtitle(item) }),
     el('span', { class: 'actions' },
-      el('button', { text: 'Preencher login', onclick: () => doFill(li, item, 'login') }),
-      Number(item.has_otp) === 1 ? el('button', { text: 'Preencher 2FA', onclick: () => doFill(li, item, 'otp') }) : null
+      el('button', { text: t('popupFillLogin'), onclick: () => doFill(li, item, 'login') }),
+      Number(item.has_otp) === 1 ? el('button', { text: t('popupFill2fa'), onclick: () => doFill(li, item, 'otp') }) : null
     )
   )
   return li
@@ -137,13 +138,13 @@ function renderOtpItem(item) {
     el('span', { class: 'sub', text: subtitle(item), title: subtitle(item) }),
     el('span', {}, code),
     el('span', { class: 'actions' },
-      el('button', { text: 'Copiar', onclick: () => copyCode(item) }),
-      el('button', { text: 'Preencher', onclick: () => doFill(li, item, 'otp') })
+      el('button', { text: t('popupCopy'), onclick: () => copyCode(item) }),
+      el('button', { text: t('actionFill'), onclick: () => doFill(li, item, 'otp') })
     ),
     bar
   )
   code.addEventListener('click', () => ensureCode(item.id, true))
-  code.title = 'Clique para mostrar o código'
+  code.title = t('popupRevealCode')
   return li
 }
 
@@ -177,7 +178,7 @@ function tick() {
     if (!entry) continue
     const left = Math.max(0, Math.ceil((entry.expiresAt - now) / 1000))
     node.textContent = left > 0 ? entry.code.replace(/^(\d{3,4})(\d{3,4})$/, '$1 $2') : '······'
-    node.title = left > 0 ? `${left}s` : ''
+    node.title = left > 0 ? t('popupSecondsLeft', left) : ''
     if (bar) {
       bar.firstChild.style.width = `${Math.min(100, (left / entry.period) * 100)}%`
       bar.classList.toggle('low', left <= 5)
@@ -191,25 +192,25 @@ async function copyCode(item) {
   if (!entry) return
   try {
     await navigator.clipboard.writeText(entry.code)
-    showMessage(message, `Código de ${item.label} copiado.`, 'ok')
+    showMessage(message, t('popupCodeCopied', item.label), 'ok')
   } catch {
-    showMessage(message, 'Não foi possível copiar.', 'error')
+    showMessage(message, t('popupCopyFailed'), 'error')
   }
 }
 
 // ------------------------------------------------------------------ fill
 
 async function doFill(li, item, kind, force = false) {
-  if (!state.tab) return showMessage(message, 'Abra a página de login numa aba e tente de novo.', 'error')
+  if (!state.tab) return showMessage(message, t('popupOpenLoginTab'), 'error')
   li.querySelector('.confirm')?.remove()
   try {
     const res = await send('fill', { tabId: state.tab.id, itemId: item.id, itemUrl: item.url, kind, force })
     if (res.needsConfirmation) {
       li.append(el('div', { class: 'confirm' },
-        `Este item é de ${item.url || 'outro site'}, mas a aba está em ${res.tabHost}. Preencher mesmo assim?`,
+        t('popupConfirmFill', item.url || t('popupOtherSite'), res.tabHost),
         el('br'),
-        el('button', { text: 'Preencher', onclick: () => doFill(li, item, kind, true) }),
-        el('button', { text: 'Cancelar', onclick: (e) => e.target.closest('.confirm').remove() })
+        el('button', { text: t('actionFill'), onclick: () => doFill(li, item, kind, true) }),
+        el('button', { text: t('actionCancel'), onclick: (e) => e.target.closest('.confirm').remove() })
       ))
       return
     }
@@ -272,5 +273,6 @@ $('add').addEventListener('click', () => {
   window.close()
 })
 
+localizePage()
 setInterval(tick, 1000)
 start()

@@ -1,5 +1,7 @@
 // Small helpers shared by the extension pages. No innerHTML with data: text only.
 
+import { t } from './i18n.js'
+
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag)
   for (const [key, value] of Object.entries(props)) {
@@ -19,9 +21,9 @@ export function el(tag, props = {}, ...children) {
 /** Sends a message to the service worker; resolves with data or rejects with a readable Error. */
 export async function send(type, payload = {}) {
   const res = await chrome.runtime.sendMessage({ type, payload })
-  if (!res) throw new Error('Sem resposta da extensão.')
+  if (!res) throw new Error(t('errNoResponse'))
   if (!res.ok) {
-    const err = new Error(res.error || 'Erro inesperado.')
+    const err = new Error(res.error || t('errUnexpected'))
     err.loggedOut = Boolean(res.loggedOut)
     err.status = res.status
     throw err

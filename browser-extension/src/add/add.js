@@ -4,6 +4,7 @@
 import { el, send, showMessage } from '../lib/ui.js'
 import { parseAuthenticatorInput, suggestLabel } from '../lib/otpauth.js'
 import { destinationLabel } from '../lib/destination.js'
+import { t, localizePage } from '../lib/i18n.js'
 
 const $ = (id) => document.getElementById(id)
 const message = $('message')
@@ -32,8 +33,8 @@ function onSecretInput() {
     const p = parsedInput()
     $('advanced').hidden = p.source === 'uri'
     $('parsed').textContent = p.source === 'uri'
-      ? `TOTP ${p.algorithm.toUpperCase()}, ${p.digits} dígitos, ${p.period}s${p.issuer ? ` — ${p.issuer}` : ''}${p.account ? ` (${p.account})` : ''}`
-      : `Chave manual: TOTP ${p.algorithm.toUpperCase()}, ${p.digits} dígitos, ${p.period}s`
+      ? `${t('addParsedUri', p.algorithm.toUpperCase(), p.digits, p.period)}${p.issuer ? ` — ${p.issuer}` : ''}${p.account ? ` (${p.account})` : ''}`
+      : t('addParsedManual', p.algorithm.toUpperCase(), p.digits, p.period)
     if (!labelTouched && suggestLabel(p)) $('label').value = suggestLabel(p)
     if (!loginTouched && p.account) {
       $('login').value = p.account
@@ -47,7 +48,7 @@ function onSecretInput() {
 function renderFolders() {
   const choice = destination?.choices.find((c) => c.id === $('group').value)
   $('folder').replaceChildren(...(choice?.folders ?? []).map((f) => el('option', { value: f.id, text: f.label })))
-  if (!choice?.folders.length) $('folder').append(el('option', { value: '', text: 'Sem pasta onde você possa criar itens' }))
+  if (!choice?.folders.length) $('folder').append(el('option', { value: '', text: t('addNoFolder') }))
   updateRuleOffer()
 }
 
@@ -57,8 +58,8 @@ function updateRuleOffer() {
   const show = Boolean(destination?.ask && suggested && chosen)
   $('save-rule-label').hidden = !show
   if (show) {
-    const what = suggested.type === 'email' ? `o e-mail ${suggested.match}` : `o site ${suggested.match}`
-    $('save-rule-text').textContent = `Lembrar: ${what} vai para ${destinationLabel(chosen)}`
+    const key = suggested.type === 'email' ? 'addRememberEmail' : 'addRememberSite'
+    $('save-rule-text').textContent = t(key, suggested.match, destinationLabel(chosen))
   }
 }
 
@@ -66,18 +67,18 @@ async function refreshDestination() {
   try {
     destination = await send('destinationFor', { siteUrl: $('site').value, login: $('login').value })
   } catch (err) {
-    showMessage(message, err.loggedOut ? 'Entre no TeamPass pelo ícone da extensão e recarregue esta página.' : err.message, 'error')
+    showMessage(message, err.loggedOut ? t('addSignInFirst') : err.message, 'error')
     return
   }
   const current = $('group').value
   $('group').replaceChildren(
-    ...(destination.ask ? [el('option', { value: '', text: 'Empresa ou pessoal? Escolha' })] : []),
+    ...(destination.ask ? [el('option', { value: '', text: t('addAskDestination') })] : []),
     ...destination.choices.map((c) => el('option', { value: c.id, text: c.name }))
   )
   $('group').value = destination.destination ?? (destination.choices.some((c) => c.id === current) ? current : '')
   $('rule-info').textContent = destination.ruleMatched
-    ? `Destino pela regra: ${destination.ruleMatched.match} → ${destinationLabel(destination.ruleMatched.destination)}`
-    : 'Nenhuma regra de destino para este login/site.'
+    ? t('addRuleMatched', destination.ruleMatched.match, destinationLabel(destination.ruleMatched.destination))
+    : t('addNoRule')
   renderFolders()
 
   const existing = destination.siteItems.filter((i) => Number(i.has_otp) !== 1)
@@ -120,7 +121,7 @@ $('form').addEventListener('submit', async (event) => {
   if (target() === 'existing') {
     payload.existingItemId = Number($('existing-item').value)
   } else {
-    if (!$('group').value) return showMessage(message, 'Escolha o destino: empresa ou pessoal.', 'error')
+    if (!$('group').value) return showMessage(message, t('addChooseDestination'), 'error')
     Object.assign(payload, {
       label: $('label').value,
       login: $('login').value,
@@ -138,7 +139,7 @@ $('form').addEventListener('submit', async (event) => {
     $('secret').value = ''
     $('password').value = ''
     $('parsed').textContent = ''
-    showMessage(message, 'Autenticador salvo no TeamPass. Ele já aparece no popup.', 'ok')
+    showMessage(message, t('addSaved'), 'ok')
   } catch (err) {
     showMessage(message, err.message, 'error')
   } finally {
@@ -146,4 +147,5 @@ $('form').addEventListener('submit', async (event) => {
   }
 })
 
+localizePage()
 refreshDestination()
