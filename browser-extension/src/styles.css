@@ -35,6 +35,8 @@
   }
 }
 * { box-sizing: border-box; }
+/* The hidden attribute must win over any display rule (#main flex, label block...), or hidden views leak into the page. */
+[hidden] { display: none !important; }
 body { font: 13px/1.4 system-ui, sans-serif; margin: 0; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; padding: 4px 8px; border: 1px solid var(--control-border); border-radius: 4px; background: transparent; color: inherit; }

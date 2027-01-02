@@ -110,3 +110,12 @@ test('t() substitutes placeholders and falls back to the key', () => {
   const en = makeGetMessage(loadMessages('en'))
   assert.equal(en('popupCodeCopied', ['GitHub']), 'Code for GitHub copied.')
 })
+
+// QA smoke (#3): `#main { display: flex }` beat the [hidden] attribute, so setup/login showed with the list.
+test('the hidden attribute wins over display rules on every page', () => {
+  assert.match(read(join(SRC, 'styles.css')), /\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}/)
+  for (const f of files(SRC, '.html')) {
+    const first = read(f).match(/<link rel="stylesheet" href="([^"]+)"/)
+    assert.ok(first && first[1].endsWith('styles.css'), `${relative(ROOT, f)} must load styles.css first`)
+  }
+})
